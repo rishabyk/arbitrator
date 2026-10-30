@@ -306,6 +306,10 @@
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
+.field.field-full {
+  grid-column: 1 / -1;
+}
+
 .field.field-alert-anomaly,
 .radar-stat.field-alert-anomaly,
 .metric-card.field-alert-anomaly {

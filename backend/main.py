@@ -219,6 +219,7 @@ def get_aircraft():
         "station_lat": STATION_LAT,
         "station_lon": STATION_LON,
         "total_tracked": 0,
+        "unique_today": history_logger.get_unique_airframes_count(),
         "aircraft": [],
     }
 

@@ -592,9 +592,13 @@ async function fetchAircraft() {
       }
     });
 
-    // update max range statistic on radar overlay
+    // update max range and unique airframes statistics on radar overlay
     setField('hud-max-range',
       maxDist > 0 ? `${maxDist.toFixed(1)} NM` : '-- NM');
+    const airframesCount = typeof data.unique_today === 'number' && data.unique_today > 0
+      ? data.unique_today
+      : activeHexes.size;
+    setField('hud-airframes', String(airframesCount));
 
     // update aircraft transponder tables in tab 4 and tab 1 sidebar
     updateAircraftTable(contacts, status);
@@ -1091,6 +1095,7 @@ async function fetchHistoryStats() {
     // populate summary cards for today and all-time traffic
     setField('hist-total-today', String(data.total_today ?? 0));
     setField('hist-unique-today', String(data.unique_today ?? 0));
+    setField('hud-airframes', String(data.unique_today ?? (Object.keys(aircraftMarkers).length || 0)));
     setField('hist-peak-hour', data.peak_hour_str || '--');
     setField('hist-max-alt', data.max_alt_today > 0 ? `${Number(data.max_alt_today).toLocaleString()} FT` : '-- FT');
     setField('hist-all-time', String(data.all_time_total ?? 0));
@@ -1153,6 +1158,7 @@ function handleHistoryError(status) {
   }
   setField('hist-total-today', '0');
   setField('hist-unique-today', '0');
+  setField('hud-airframes', String(Object.keys(aircraftMarkers).length || 0));
   setField('hist-peak-hour', '--');
   setField('hist-max-alt', '-- FT');
   setField('hist-all-time', '--');

@@ -203,6 +203,19 @@ def log_aircraft_batch(aircraft_list):
         except Exception as e:
             print(f"[history_logger] db write error: {e}")
 
+# count unique airframes tracked today in sqlite
+def get_unique_airframes_count() -> int:
+    today_str = date.today().isoformat()
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(DISTINCT hex) FROM flight_logs WHERE date_str = ?", (today_str,))
+        row = cur.fetchone()
+        conn.close()
+        return row[0] or 0
+    except Exception:
+        return 0
+
 # aggregate statistics for tab 4 history panel
 def get_history_stats():
     today_str = date.today().isoformat()
