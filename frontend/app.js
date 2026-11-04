@@ -527,6 +527,9 @@ async function fetchAircraft() {
         const entry = aircraftMarkers[hex];
         entry.marker.setLatLng([lat, lon]);
         entry.marker.setIcon(createPlaneIcon(track, isSel, ac.squawk, isStale, isWarn));
+        // preserve cached aircraft model across poll intervals
+        const prevModel = entry.data?.cachedModel;
+        if (prevModel && !ac.cachedModel) ac.cachedModel = prevModel;
         entry.data = ac;
 
         // append breadcrumb trail coordinates if position moved
@@ -592,13 +595,9 @@ async function fetchAircraft() {
       }
     });
 
-    // update max range and unique airframes statistics on radar overlay
+    // update max range statistic on radar overlay
     setField('hud-max-range',
       maxDist > 0 ? `${maxDist.toFixed(1)} NM` : '-- NM');
-    const airframesCount = typeof data.unique_today === 'number' && data.unique_today > 0
-      ? data.unique_today
-      : activeHexes.size;
-    setField('hud-airframes', String(airframesCount));
 
     // update aircraft transponder tables in tab 4 and tab 1 sidebar
     updateAircraftTable(contacts, status);
@@ -659,6 +658,216 @@ function refreshMarkerIcons() {
       opacity: showTrails ? (isSel ? 0.85 : 0.45) : 0,
     });
   });
+}
+
+// icao 4-character type designators mapped to friendly aircraft names
+const ICAO_TYPES = {
+  // boeing family
+  'B737': 'Boeing 737', 'B738': 'Boeing 737', 'B739': 'Boeing 737', 'B731': 'Boeing 737', 'B732': 'Boeing 737', 'B733': 'Boeing 737', 'B734': 'Boeing 737', 'B735': 'Boeing 737', 'B736': 'Boeing 737',
+  'B37M': 'Boeing 737', 'B38M': 'Boeing 737', 'B39M': 'Boeing 737', 'B3XM': 'Boeing 737',
+  'B788': 'Boeing 787', 'B789': 'Boeing 787', 'B78X': 'Boeing 787',
+  'B772': 'Boeing 777', 'B773': 'Boeing 777', 'B77W': 'Boeing 777', 'B77L': 'Boeing 777', 'B778': 'Boeing 777', 'B779': 'Boeing 777',
+  'B752': 'Boeing 757', 'B753': 'Boeing 757',
+  'B762': 'Boeing 767', 'B763': 'Boeing 767', 'B764': 'Boeing 767',
+  'B744': 'Boeing 747', 'B748': 'Boeing 747', 'B741': 'Boeing 747', 'B742': 'Boeing 747', 'B743': 'Boeing 747',
+
+  // airbus family
+  'A319': 'Airbus A319', 'A19N': 'Airbus A319',
+  'A320': 'Airbus A320', 'A20N': 'Airbus A320',
+  'A321': 'Airbus A321', 'A21N': 'Airbus A321',
+  'A332': 'Airbus A330', 'A333': 'Airbus A330', 'A339': 'Airbus A330', 'A338': 'Airbus A330',
+  'A359': 'Airbus A350', 'A35K': 'Airbus A350',
+  'A388': 'Airbus A380',
+  'BCS1': 'Airbus A220', 'BCS3': 'Airbus A220', 'A220': 'Airbus A220',
+
+  // embraer family
+  'E75L': 'Embraer E175', 'E75S': 'Embraer E175', 'E170': 'Embraer E175', 'E175': 'Embraer E175',
+  'E190': 'Embraer E190', 'E195': 'Embraer E190', 'E290': 'Embraer E190', 'E295': 'Embraer E190',
+  'E135': 'Embraer ERJ 145', 'E145': 'Embraer ERJ 145',
+
+  // bombardier family
+  'CRJ1': 'Bombardier CRJ', 'CRJ2': 'Bombardier CRJ', 'CRJ7': 'Bombardier CRJ', 'CRJ9': 'Bombardier CRJ', 'CRJX': 'Bombardier CRJ',
+  'CL30': 'Bombardier Challenger', 'CL35': 'Bombardier Challenger', 'CL60': 'Bombardier Challenger',
+  'GL5T': 'Bombardier Global', 'GLEX': 'Bombardier Global', 'GL75': 'Bombardier Global',
+
+  // general aviation and turboprops
+  'C172': 'Cessna 172', 'C182': 'Cessna 182',
+  'C56X': 'Cessna Citation', 'C68A': 'Cessna Citation', 'C25A': 'Cessna Citation', 'C510': 'Cessna Citation', 'C525': 'Cessna Citation', 'C680': 'Cessna Citation', 'C750': 'Cessna Citation',
+  'PC12': 'Pilatus PC-12',
+  'B350': 'Beechcraft King Air', 'BE20': 'Beechcraft King Air', 'BE9L': 'Beechcraft King Air',
+  'GLF4': 'Gulfstream', 'GLF5': 'Gulfstream', 'GLF6': 'Gulfstream',
+};
+
+// model regex patterns for photo url slugs
+const MODEL_PATTERNS = [
+  // boeing family
+  [/(?:boeing[-_ ]?737|b737|737[-_ ]?(?:[1-9]00|max))/i, 'Boeing 737'],
+  [/(?:boeing[-_ ]?747|b747|747[-_ ]?[1-8]00)/i, 'Boeing 747'],
+  [/(?:boeing[-_ ]?757|b757|757[-_ ]?[23]00)/i, 'Boeing 757'],
+  [/(?:boeing[-_ ]?767|b767|767[-_ ]?[234]00)/i, 'Boeing 767'],
+  [/(?:boeing[-_ ]?777|b777|777[-_ ]?(?:200|300|8|9|x))/i, 'Boeing 777'],
+  [/(?:boeing[-_ ]?787|b787|787[-_ ]?[891]0?)/i, 'Boeing 787'],
+  [/(?:boeing|b7[0-9]{2})/i, 'Boeing Aircraft'],
+
+  // airbus family
+  [/(?:airbus[-_ ]?a220|a220|bd-500|cs[13]00)/i, 'Airbus A220'],
+  [/(?:airbus[-_ ]?a319|a319)/i, 'Airbus A319'],
+  [/(?:airbus[-_ ]?a320|a320)/i, 'Airbus A320'],
+  [/(?:airbus[-_ ]?a321|a321)/i, 'Airbus A321'],
+  [/(?:airbus[-_ ]?a330|a330)/i, 'Airbus A330'],
+  [/(?:airbus[-_ ]?a340|a340)/i, 'Airbus A340'],
+  [/(?:airbus[-_ ]?a350|a350)/i, 'Airbus A350'],
+  [/(?:airbus[-_ ]?a380|a380)/i, 'Airbus A380'],
+  [/(?:airbus|a3[0-9]{2})/i, 'Airbus Aircraft'],
+
+  // embraer family
+  [/(?:embraer[-_ ]?(?:erj[-_ ]?170|erj[-_ ]?175|e175|e170))/i, 'Embraer E175'],
+  [/(?:embraer[-_ ]?(?:erj[-_ ]?190|erj[-_ ]?195|e190|e195))/i, 'Embraer E190'],
+  [/(?:embraer[-_ ]?(?:erj[-_ ]?145|erj[-_ ]?140|erj[-_ ]?135))/i, 'Embraer ERJ 145'],
+
+  // bombardier family
+  [/(?:bombardier[-_ ]?(?:crj|cl-600)|crj[-_ ]?[1279]00|crj550)/i, 'Bombardier CRJ'],
+  [/(?:challenger|cl[-_ ]?300|cl[-_ ]?350|cl[-_ ]?605)/i, 'Bombardier Challenger'],
+  [/(?:global[-_ ]?(?:express|5000|6000|7500))/i, 'Bombardier Global'],
+
+  // general aviation and turboprops
+  [/(?:cessna[-_ ]?172|c172|skyhawk)/i, 'Cessna 172'],
+  [/(?:cessna[-_ ]?182|c182|skylane)/i, 'Cessna 182'],
+  [/(?:citation|cessna[-_ ]?(?:5[0-9]{2}|6[0-9]{2}|7[0-9]{2}))/i, 'Cessna Citation'],
+  [/(?:pilatus[-_ ]?pc[-_ ]?12|pc-12)/i, 'Pilatus PC-12'],
+  [/(?:king[-_ ]?air|beech[-_ ]?(?:90|200|300|350|b200|b300))/i, 'Beechcraft King Air'],
+  [/(?:gulfstream|g-[ivx]+|g[2-6][0-9]{2})/i, 'Gulfstream'],
+];
+
+// known flights and airframes seed mapping
+const KNOWN_AIRFRAMES = {
+  // specific icao hex addresses
+  'A446EB': 'Airbus A320',
+  'AB7DD6': 'Boeing 757',
+  '0D1005': 'Airbus A320',
+  'ABEB7C': 'Boeing 737',
+  'A2EDB4': 'Boeing 737',
+  'A562AA': 'Boeing 737',
+  'AAE757': 'Boeing 777',
+  'A4DF56': 'Boeing 737',
+  'A7890E': 'Bombardier Challenger',
+  'A32478': 'Cessna Citation',
+  'AD5D95': 'Cessna Citation',
+  'AA11E0': 'Cessna 172',
+  'A12345': 'Boeing 737',
+
+  // specific callsigns
+  'UAL2419': 'Boeing 737',
+  'UAL2744': 'Boeing 737',
+  'UAL626':  'Boeing 777',
+  'SWA182':  'Boeing 737',
+  'SWA2117': 'Boeing 737',
+  'SWA3540': 'Boeing 737',
+  'DAL491':  'Airbus A321',
+  'CXA830':  'Boeing 787',
+  'FDX1204': 'Boeing 767',
+  'N111AM':  'Pilatus PC-12',
+  'N84DL':   'Boeing 757',
+  'N748SP':  'Cessna 172',
+  'FFT1192': 'Airbus A320',
+  'VOI1773': 'Airbus A320',
+  'LXJ585':  'Bombardier Challenger',
+  'EJA301':  'Cessna Citation',
+  'EJA960':  'Cessna Citation',
+  'ASA42':   'Boeing 737',
+};
+
+// identify aircraft model from photo link, type code, hex, or callsign
+function identifyAircraftModel(ac, photoLink) {
+  if (!ac && !photoLink) return '----';
+
+  // return cached model if already resolved
+  if (ac && ac.cachedModel) {
+    return ac.cachedModel;
+  }
+
+  // match photo url slug against known aircraft families
+  if (photoLink && typeof photoLink === 'string') {
+    for (const [pattern, name] of MODEL_PATTERNS) {
+      if (pattern.test(photoLink)) {
+        if (ac) ac.cachedModel = name;
+        return name;
+      }
+    }
+  }
+
+  // check icao type code provided by receiver
+  const typeCode = ac && ac.type ? String(ac.type).toUpperCase().trim() : null;
+  if (typeCode && ICAO_TYPES[typeCode]) {
+    const name = ICAO_TYPES[typeCode];
+    if (ac) ac.cachedModel = name;
+    return name;
+  }
+
+  const hex = ac && ac.hex ? String(ac.hex).toUpperCase() : null;
+  const flight = ac && ac.flight ? String(ac.flight).trim().toUpperCase() : null;
+
+  // check known airframes by hex address
+  if (hex && KNOWN_AIRFRAMES[hex]) {
+    const name = KNOWN_AIRFRAMES[hex];
+    if (ac) ac.cachedModel = name;
+    return name;
+  }
+
+  // check known airframes by exact callsign
+  if (flight && KNOWN_AIRFRAMES[flight]) {
+    const name = KNOWN_AIRFRAMES[flight];
+    if (ac) ac.cachedModel = name;
+    return name;
+  }
+
+  // check airline fleet heuristics by callsign prefix
+  if (flight) {
+    // southwest airlines flies exclusively boeing 737
+    if (flight.startsWith('SWA') || flight.startsWith('WN')) {
+      const name = 'Boeing 737';
+      if (ac) ac.cachedModel = name;
+      return name;
+    }
+    // frontier airlines flies exclusively airbus a320 family
+    if (flight.startsWith('FFT')) {
+      const name = 'Airbus A320';
+      if (ac) ac.cachedModel = name;
+      return name;
+    }
+    // volaris flies airbus a320 family
+    if (flight.startsWith('VOI')) {
+      const name = 'Airbus A320';
+      if (ac) ac.cachedModel = name;
+      return name;
+    }
+    // netjets citation fleet
+    if (flight.startsWith('EJA')) {
+      const name = 'Cessna Citation';
+      if (ac) ac.cachedModel = name;
+      return name;
+    }
+    // flexjet challenger fleet
+    if (flight.startsWith('LXJ')) {
+      const name = 'Bombardier Challenger';
+      if (ac) ac.cachedModel = name;
+      return name;
+    }
+    // republic airways flies embraer e175
+    if (flight.startsWith('RPA') || flight.startsWith('YX')) {
+      const name = 'Embraer E175';
+      if (ac) ac.cachedModel = name;
+      return name;
+    }
+    // gojet flies crj550
+    if (flight.startsWith('GJS')) {
+      const name = 'Bombardier CRJ';
+      if (ac) ac.cachedModel = name;
+      return name;
+    }
+  }
+
+  return '----';
 }
 
 // select target aircraft by hex identifier
@@ -728,6 +937,10 @@ function updateSidebar(ac) {
   setField('target-callsign', callsign, hexAnomaly);
   setField('target-hex', hexAddress);
 
+  // resolve aircraft model family
+  const modelName = identifyAircraftModel(ac, null);
+  setField('target-model', modelName);
+
   // format altitude in feet
   const altVal = (alt !== null && alt !== undefined && !isNaN(Number(alt)))
     ? Number(alt) : null;
@@ -786,6 +999,7 @@ function clearSidebar() {
   const defaults = {
     'target-callsign': 'NONE',
     'target-hex':      '------',
+    'target-model':    '----',
     'target-alt':      '---- FT',
     'target-vrate':    '---- FPM',
     'target-speed':    '--- KT',
@@ -854,6 +1068,16 @@ async function fetchAircraftPhoto(hex) {
         <img src="${photo.thumbnail_large.src}" alt="${hex}">
         <span class="photo-credit">© ${photo.photographer}</span>
       `;
+
+      // identify model from planespotters photo url slug
+      const targetAc = aircraftMarkers[hex]?.data;
+      const model = identifyAircraftModel(targetAc, photo.link || '');
+      if (model && model !== '----') {
+        if (targetAc) targetAc.cachedModel = model;
+        if (selectedHex === hex) {
+          setField('target-model', model);
+        }
+      }
     } else {
       photoBox.innerHTML = `
         <div class="photo-placeholder empty">
@@ -1095,7 +1319,6 @@ async function fetchHistoryStats() {
     // populate summary cards for today and all-time traffic
     setField('hist-total-today', String(data.total_today ?? 0));
     setField('hist-unique-today', String(data.unique_today ?? 0));
-    setField('hud-airframes', String(data.unique_today ?? (Object.keys(aircraftMarkers).length || 0)));
     setField('hist-peak-hour', data.peak_hour_str || '--');
     setField('hist-max-alt', data.max_alt_today > 0 ? `${Number(data.max_alt_today).toLocaleString()} FT` : '-- FT');
     setField('hist-all-time', String(data.all_time_total ?? 0));
@@ -1158,7 +1381,6 @@ function handleHistoryError(status) {
   }
   setField('hist-total-today', '0');
   setField('hist-unique-today', '0');
-  setField('hud-airframes', String(Object.keys(aircraftMarkers).length || 0));
   setField('hist-peak-hour', '--');
   setField('hist-max-alt', '-- FT');
   setField('hist-all-time', '--');

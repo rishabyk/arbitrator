@@ -254,6 +254,8 @@ def get_aircraft():
                             ),
                             "rssi": a.get("rssi"),
                             "seen_sec": a.get("seen") or 0,
+                            # icao aircraft type code if provided by readsb
+                            "type": a.get("t") or a.get("type") or "",
                         }
                         for a in data.get("aircraft", [])
                         if a.get("lat") and a.get("lon") and (a.get("seen") is None or a.get("seen") < 30)
