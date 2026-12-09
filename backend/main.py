@@ -6,7 +6,7 @@ import subprocess
 import time
 
 # import web framework and utilities
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 import psutil
@@ -32,8 +32,8 @@ def on_startup():
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -44,9 +44,10 @@ ADSB_FILEPATHS = [
     "/var/run/dump1090-mutability/aircraft.json",
 ]
 
-# ground station coordinates (latitude, longitude)
-STATION_LAT = 37.7749
-STATION_LON = -122.3194
+# coarse regional reference for range estimation (default: general sf bay area airspace)
+# never expose exact station coordinates in api responses
+STATION_LAT = float(os.getenv("STATION_LAT", "37.5"))
+STATION_LON = float(os.getenv("STATION_LON", "-122.1"))
 
 
 # calculate haversine distance between two points in nautical miles
@@ -57,12 +58,12 @@ def calc_distance_nm(lat1: float, lon1: float, lat2: float, lon2: float) -> floa
     dphi = math.radians(lat2 - lat1)
     dlambda = math.radians(lon2 - lon1)
 
-    # haversine formula
+    # haversine formula rounded to whole nm to prevent trilateration of physical receiver location
     a = (
         math.sin(dphi / 2.0) ** 2
         + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda / 2.0) ** 2
     )
-    return round(2 * r_nm * math.atan2(math.sqrt(a), math.sqrt(1 - a)), 1)
+    return round(2 * r_nm * math.atan2(math.sqrt(a), math.sqrt(1 - a)))
 
 
 # read cpu temperature from linux thermal zone in celsius
@@ -110,22 +111,26 @@ def check_receiver_status():
 
     # tuner hardware is missing
     if not hardware_present:
-        return "DISCONNECTED", "RECEIVER MISSING // HARDWARE UNPLUGGED"
+        return "DISCONNECTED", "receiver missing // hardware unplugged"
 
     # decoder process is not running
     if not process_running:
-        return "STANDBY", "RECEIVER PARKED // LOW POWER STANDBY"
+        return "STANDBY", "receiver parked // low power standby"
 
     # check freshness of decoded aircraft json buffer
+    found_any = False
     for path in ADSB_FILEPATHS:
         if os.path.exists(path):
+            found_any = True
             file_age_sec = time.time() - os.path.getmtime(path)
             if file_age_sec < 5:
-                return "ONLINE", "RECEIVER ACTIVE // NO ISSUES"
-            return "DEGRADED", "RECEIVER STALE // NO RECENT FRAMES"
+                return "ONLINE", "receiver active // no issues"
+
+    if found_any:
+        return "DEGRADED", "receiver stale // no recent frames"
 
     # decoder is running but file has not yet been written
-    return "INITIALIZING", "RECEIVER ATTEMPTING LOCK // PLEASE WAIT"
+    return "INITIALIZING", "receiver attempting lock // please wait"
 
 
 # telemetry vitals endpoint for host metrics
@@ -153,6 +158,7 @@ def get_telemetry():
         load_1m, load_5m, load_15m = 0.0, 0.0, 0.0
 
     return {
+        "status": "ONLINE",
         "hostname": "arbitrator",
         "cpu_usage_pct": cpu_percent,
         "cpu_per_core": cpu_per_core,
@@ -172,9 +178,23 @@ def get_telemetry():
     }
 
 
-# toggle readsb systemd service on or off
+# toggle readsb systemd service on or off (restricted to localhost or admin token)
 @app.post("/api/receiver/toggle")
-def toggle_receiver():
+def toggle_receiver(request: Request):
+    # verify request origin or admin token to prevent unauthorized hardware shutdown
+    admin_token = os.getenv("ARBITRATOR_ADMIN_TOKEN")
+    auth_header = request.headers.get("X-Admin-Token")
+    client_ip = request.client.host if request.client else ""
+
+    is_local = client_ip in ("127.0.0.1", "::1", "localhost")
+    is_authorized = bool(admin_token and auth_header == admin_token)
+
+    if not is_local and not is_authorized:
+        raise HTTPException(
+            status_code=403,
+            detail="Receiver hardware control is restricted. Local host access or admin token required.",
+        )
+
     # abort if sdr dongle is not plugged in
     if not is_sdr_hardware_connected():
         raise HTTPException(
@@ -212,12 +232,11 @@ def toggle_receiver():
 def get_aircraft():
     status, status_msg = check_receiver_status()
 
+    # station coordinates are intentionally omitted from public response
     response = {
         "status": status,
         "status_message": status_msg,
         "source": "sdr_receiver",
-        "station_lat": STATION_LAT,
-        "station_lon": STATION_LON,
         "total_tracked": 0,
         "unique_today": history_logger.get_unique_airframes_count(),
         "aircraft": [],

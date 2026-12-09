@@ -1,7 +1,7 @@
-/* design tokens */
+/* design tokens — dark avionics slate colorway with cyan accents */
 
 :root {
-  /* spacing */
+  /* spacing — strict 4px/8px scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -12,60 +12,66 @@
   --space-10: 40px;
   --space-12: 48px;
 
-  /* radii */
+  /* radii — consistent 4px/8px scale matching top bar */
   --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-pill: 9999px;
 
-  /* surface palette */
-  --bg-canvas: #090d14;
-  --bg-surface: #0e141f;
-  --bg-card: #131a26;
-  --bg-card-hover: #182232;
-  --bg-subtle: rgba(255, 255, 255, 0.03);
-  --bg-inset: #070a0f;
+  /* surface palette: refined dark slate / avionics theme */
+  --bg-backdrop: #070b12;          /* atmospheric backdrop behind floating shell */
+  --bg-canvas: #0b111a;            /* main app shell body canvas */
+  --bg-surface: #111a28;           /* header, node ribbon, tab card surfaces */
+  --bg-card: #152234;              /* secondary card surface */
+  --bg-card-hover: #1c2c42;        /* interactive card hover */
+  --bg-card-white: #16202e;        /* elevated card surface (replaces light-mode white) */
+  --bg-subtle: rgba(56, 189, 248, 0.05);
+  --bg-inset: #080d15;             /* recessed tables, inputs, tracks */
 
   /* border colors */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-default: rgba(255, 255, 255, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.12);
   --border-strong: rgba(255, 255, 255, 0.22);
   --border-focus: #38bdf8;
 
-  /* typography colors */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-inverse: #090d14;
+  /* typography colors — high contrast dark mode */
+  --text-primary: #f1f5f9;         /* crisp near-white for headings & avionics values */
+  --text-secondary: #94a3b8;       /* readable cool slate for descriptions & prose */
+  --text-muted: #64748b;           /* muted technical labels & metadata */
+  --text-inverse: #070b12;
 
   /* semantic accents */
-  --accent-info: #38bdf8;
-  --accent-info-hover: #0284c7;
-  --accent-info-subtle: rgba(56, 189, 248, 0.08);
-  --accent-info-border: rgba(56, 189, 248, 0.28);
+  --accent-info: #38bdf8;          /* luminous aerospace sky/cyan blue */
+  --accent-info-hover: #0ea5e9;
+  --accent-info-subtle: rgba(56, 189, 248, 0.12);
+  --accent-info-border: rgba(56, 189, 248, 0.32);
 
   --accent-success: #10b981;
-  --accent-success-subtle: rgba(16, 185, 129, 0.1);
+  --accent-success-subtle: rgba(16, 185, 129, 0.12);
 
-  --accent-warning: #fbbf24;
-  --accent-warning-subtle: rgba(251, 191, 36, 0.1);
+  --accent-warning: #f59e0b;
+  --accent-warning-subtle: rgba(245, 158, 11, 0.12);
 
-  --accent-danger: #f87171;
-  --accent-danger-subtle: rgba(248, 113, 113, 0.12);
+  --accent-danger: #ef4444;
+  --accent-danger-subtle: rgba(239, 68, 68, 0.12);
 
-  --accent-orange: #fb923c;
+  --accent-orange: #f59e0b;
+  --plane-marker: #38bdf8;
+  --plane-selected: #f59e0b;
 
   /* receiver status tokens */
   --status-online: #10b981;
-  --status-standby: #cbd5e1;
+  --status-standby: #64748b;
   --status-init: #38bdf8;
   --status-degraded: #f59e0b;
   --status-disc: #ef4444;
 
   /* shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 36px -6px rgba(0, 0, 0, 0.65);
+  --shadow-float: 0 24px 64px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
 
   /* fonts */
   --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -86,6 +92,7 @@
 
 html, body {
   height: 100%;
+  width: 100%;
 }
 
 body {
@@ -96,13 +103,29 @@ body {
   line-height: 1.5;
   height: 100vh;
   height: 100dvh;
-  display: flex;
-  flex-direction: column;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
-  user-select: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* application shell — fullscreen viewport */
+.app-shell {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background-color: var(--bg-canvas);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
 }
 
 /* focus outline */
@@ -116,27 +139,37 @@ body {
   flex: 1;
   position: relative;
   overflow: hidden;
+  background-color: var(--bg-canvas);
 }
 
-/* tab panes - instantaneous switching without animations */
+/* tab panes - clean zero-lag switching */
 .tab-pane {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  display: none;
+  display: none !important;
   z-index: 0;
 }
 
 .tab-pane.active {
-  display: flex;
-  z-index: 1;
+  display: flex !important;
+  z-index: 2;
 }
 
 .tab-pane.dossier-container.active,
+.tab-pane.resume-container.active,
+.tab-pane.overview-container.active,
+.tab-pane.portfolio-container.active {
+  display: block !important;
+  z-index: 2;
+}
+
 .tab-pane.specs-container.active,
-.tab-pane.resume-container.active {
-  display: block;
+.tab-pane.telemetry-container.active {
+  display: flex !important;
+  flex-direction: column;
+  z-index: 2;
 }
 
 /* buttons */
@@ -156,7 +189,8 @@ body {
   cursor: pointer;
   border: 1px solid var(--accent-info-border);
   color: var(--accent-info);
-  background: var(--accent-info-subtle);
+  background: var(--bg-card-white);
+  box-shadow: var(--shadow-sm);
   user-select: none;
   transition: background-color var(--transition-fast),
               border-color var(--transition-fast),
@@ -168,7 +202,7 @@ body {
   background: var(--accent-info);
   color: var(--text-inverse);
   border-color: var(--accent-info);
-  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 2px 10px rgba(29, 104, 237, 0.28);
 }
 
 .hud-btn:active {
@@ -176,6 +210,24 @@ body {
   border-color: var(--accent-info-hover);
   color: var(--text-inverse);
   box-shadow: none;
+}
+
+.hud-btn-primary {
+  background: var(--accent-info) !important;
+  color: var(--text-inverse) !important;
+  border-color: var(--accent-info) !important;
+}
+
+.hud-btn-primary:hover {
+  background: var(--accent-info-hover) !important;
+  border-color: var(--accent-info-hover) !important;
+  color: var(--text-inverse) !important;
+  box-shadow: 0 4px 14px rgba(29, 104, 237, 0.35) !important;
+}
+
+.hud-btn-primary:active {
+  background: var(--accent-info-hover) !important;
+  border-color: var(--accent-info-hover) !important;
 }
 
 /* tabular ticker slots */
@@ -215,24 +267,8 @@ body {
 
 /* skeleton loaders */
 
-@keyframes skeleton-shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
 .skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.04) 0%,
-    rgba(255, 255, 255, 0.09) 50%,
-    rgba(255, 255, 255, 0.04) 100%
-  ) !important;
-  background-size: 200% 100% !important;
-  animation: skeleton-shimmer 2s ease-in-out infinite !important;
+  background-color: rgba(255, 255, 255, 0.04) !important;
 }
 
 .skeleton-bar {
@@ -240,14 +276,7 @@ body {
   vertical-align: middle;
   height: 12px;
   border-radius: var(--radius-sm);
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.04) 0%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 2s ease-in-out infinite;
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .skeleton-row td {

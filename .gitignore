@@ -17,5 +17,13 @@ Thumbs.db
 backend/arbitrator_history.db*
 arbitrator_history.db*
 
+# credentials, secrets, and environment files
+.env
+.env.*
+*.key
+*.pem
+*.secret
+*.token
+
 # vscode settings
 .vscode/

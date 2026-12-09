@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>rishabyk // ARBITRATOR</title>
+  <title>rishab yekaldevi // arbitrator — aerospace telemetry station</title>
 
   <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <meta name="description" content="rishabyk // ARBITRATOR">
+  <meta name="description" content="rishab yekaldevi // arbitrator — aerospace telemetry station">
 
   <!-- open graph / link preview -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="rishabyk // ARBITRATOR">
-  <meta property="og:title" content="rishabyk // ARBITRATOR">
-  <meta property="og:description" content="rishabyk // ARBITRATOR">
+  <meta property="og:site_name" content="rishab yekaldevi // arbitrator — aerospace telemetry station">
+  <meta property="og:title" content="rishab yekaldevi // arbitrator — aerospace telemetry station">
+  <meta property="og:description" content="rishab yekaldevi // arbitrator — aerospace telemetry station">
 
   <!-- twitter / messaging cards -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="rishabyk // ARBITRATOR">
-  <meta name="twitter:description" content="rishabyk // ARBITRATOR">
+  <meta name="twitter:title" content="rishab yekaldevi // arbitrator — aerospace telemetry station">
+  <meta name="twitter:description" content="rishab yekaldevi // arbitrator — aerospace telemetry station">
 
   <!-- favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'><g transform='rotate(-45, 7, 7)'><path fill='%2338bdf8' d='M 11.2,6.4 8.8,6.1 7.9,5.8 7.45,5.8 5.2592125,3.025 l 0.7407937,0 C 6.2187438,3.025 6.4,2.97578 6.4,2.9125 6.4,2.84922 6.2187438,2.8 6.0000062,2.8 L 3.85,2.8 l 0,0.225 0.3,0 0,3.075 -0.9,0 L 1.9999937,4.6 1.3500062,4.6 1.15,4.80001 1.15,6.1 l 0.15,0 0,0.3 0.9,0 0,0.05 -1.2,0.15 0,0.8 1.2,0.15 0,0.05 -0.9,0 0,0.3 -0.15,0 0,1.29999 L 1.3500062,9.4 2.0000125,9.4 3.25,7.9 l 0.9,0 0,3.075 -0.3,0 0,0.225 2.1500062,0 C 6.2187625,11.2 6.4,11.15078 6.4,11.0875 6.4,11.0242 6.2187438,10.975 6.0000062,10.975 l -0.7407937,0 L 7.45,8.2 7.9,8.2 8.8,7.9 11.2,7.6 C 13,7.20001 13,7.10157 13,7 13,6.89843 13,6.79999 11.2,6.4 Z'/></g></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'><g transform='rotate(-45, 7, 7)'><path fill='%231d68ed' d='M 11.2,6.4 8.8,6.1 7.9,5.8 7.45,5.8 5.2592125,3.025 l 0.7407937,0 C 6.2187438,3.025 6.4,2.97578 6.4,2.9125 6.4,2.84922 6.2187438,2.8 6.0000062,2.8 L 3.85,2.8 l 0,0.225 0.3,0 0,3.075 -0.9,0 L 1.9999937,4.6 1.3500062,4.6 1.15,4.80001 1.15,6.1 l 0.15,0 0,0.3 0.9,0 0,0.05 -1.2,0.15 0,0.8 1.2,0.15 0,0.05 -0.9,0 0,0.3 -0.15,0 0,1.29999 L 1.3500062,9.4 2.0000125,9.4 3.25,7.9 l 0.9,0 0,3.075 -0.3,0 0,0.225 2.1500062,0 C 6.2187625,11.2 6.4,11.15078 6.4,11.0875 6.4,11.0242 6.2187438,10.975 6.0000062,10.975 l -0.7407937,0 L 7.45,8.2 7.9,8.2 8.8,7.9 11.2,7.6 C 13,7.20001 13,7.10157 13,7 13,6.89843 13,6.79999 11.2,6.4 Z'/></g></svg>">
 
   <!-- leaflet css -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -33,70 +33,159 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
   <!-- custom styling -->
-  <link rel="stylesheet" href="style.css?v=20261027_clean">
+  <link rel="stylesheet" href="style.css?v=20261103_rev3">
 </head>
 <body>
+  <div class="app-shell">
 
-  <!-- telemetry ribbon -->
-  <header class="hud-header">
-    <div class="hud-brand">
-      <h1 class="hud-title">rishabyk <span class="brand-divider">//</span> ARBITRATOR</h1>
-      <div class="stream-heartbeat" title="Live Telemetry Stream Status (1 Hz)">
-        <span class="heartbeat-dot" id="stream-heartbeat-dot" aria-hidden="true"></span>
-        <span class="heartbeat-label">Heartbeat 1Hz</span>
+    <!-- site header: author brand & global navigation -->
+  <header class="site-header">
+    <div class="site-header-left">
+      <a href="#overview" class="site-brand" id="site-brand-home" title="rishabyk // overview">
+        <span class="brand-root">rishabyk</span>
+        <span class="brand-sep">//</span>
+        <span class="brand-subpage" id="brand-subpage">overview</span>
+      </a>
+    </div>
+
+    <!-- primary site navigation -->
+    <nav class="site-nav" aria-label="primary navigation">
+      <button class="nav-tab active" data-tab="tab-overview" data-subpage="overview" type="button">overview</button>
+      <button class="nav-tab" data-tab="tab-radar" data-subpage="arbitrator" type="button">arbitrator</button>
+      <button class="nav-tab" data-tab="tab-portfolio" data-subpage="portfolio" type="button">portfolio</button>
+      <button class="nav-tab" data-tab="tab-specs" data-subpage="specs" type="button">specs</button>
+      <button class="nav-tab" data-tab="tab-telemetry" data-subpage="telemetry" type="button">telemetry</button>
+    </nav>
+
+    <div class="site-header-right">
+      <span class="header-clock" id="header-utc-clock">--:--:-- utc</span>
+    </div>
+  </header>
+
+  <!-- global status & emergency alerts -->
+  <div class="hud-alert-banner" id="hud-alert-banner" style="display: none;" role="alert" aria-live="assertive">
+    <div class="hud-alert-content" id="hud-alert-content"></div>
+  </div>
+
+  <!-- content container -->
+  <main class="hud-content">
+
+    <!-- tab 0: overview -->
+    <div id="tab-overview" class="tab-pane active overview-container">
+      <div class="overview-content">
+
+        <!-- author introduction header -->
+        <header class="overview-header">
+          <h1 class="overview-title">rishab yekaldevi</h1>
+          <p class="overview-sub">aerospace engineering · san josé state university</p>
+        </header>
+
+        <!-- section: who i am -->
+        <section class="overview-section" aria-label="who i am">
+          <h2 class="overview-section-title">// who i am</h2>
+          <p class="overview-prose">
+            undergraduate aerospace engineering student at san josé state university with a foundation in mathematics, fluid mechanics, and autonomous robotics. passionate about flight dynamics, supersonic aerodynamics, and hands-on systems engineering.
+          </p>
+        </section>
+
+        <!-- section: what i do -->
+        <section class="overview-section" aria-label="what i do">
+          <h2 class="overview-section-title">// what i do</h2>
+          <p class="overview-prose">
+            aerodynamic surface and trajectory modeling for sounding rockets targeting the kármán line, cfd design and manufacturing of formula sae electric downforce packages, and embedded flight computer architecture for autonomous robotics and telemetry stations.
+          </p>
+        </section>
+
+        <!-- section: what this website is -->
+        <section class="overview-section" aria-label="what this website is">
+          <h2 class="overview-section-title">// what this website is</h2>
+          <p class="overview-prose">
+            a dual-purpose engineering platform combining a live edge telemetry station with a personal engineering dossier. the radar tab visualizes real-time civilian airspace data decoded locally by arbitrator (a dedicated 1090 mhz ads-b receiver on a raspberry pi 5), while the portfolio documents my technical projects, collegiate research, and hardware builds.
+          </p>
+          <div class="overview-nav-links">
+            <a class="overview-link" data-jump="tab-radar" href="#radar">open radar tracking →</a>
+            <a class="overview-link" data-jump="tab-portfolio" href="#portfolio">view portfolio →</a>
+            <a class="overview-link" data-jump="tab-specs" href="#specs">view station specs →</a>
+          </div>
+        </section>
+
+        <!-- contact links footer -->
+        <footer class="overview-contacts">
+          <a href="mailto:rishab.yekaldevi@sjsu.edu" class="contact-link">email</a>
+          <span class="contact-sep" aria-hidden="true">·</span>
+          <a href="https://linkedin.com/in/rishabyk" target="_blank" rel="noopener noreferrer" class="contact-link">linkedin</a>
+          <span class="contact-sep" aria-hidden="true">·</span>
+          <a href="https://github.com/rishabyk" target="_blank" rel="noopener noreferrer" class="contact-link">github</a>
+          <span class="contact-sep" aria-hidden="true">·</span>
+          <a href="resume.pdf" download="Rishab_Yekaldevi_Resume.pdf" class="contact-link">resume (pdf)</a>
+        </footer>
+
       </div>
     </div>
 
-    <div class="hud-metrics">
+    <!-- tab 1: radar -->
+    <div id="tab-radar" class="tab-pane hud-main">
+      <!-- arbitrator node hardware vitals ribbon (exclusive to arbitrator tracking station) -->
+      <div class="node-telemetry-ribbon" aria-label="arbitrator station hardware vitals">
+        <div class="node-brand">
+          <span class="node-id-tag">node arbitrator</span>
+          <span class="node-hw-tag">raspberry pi 5 · 1090 mhz mode-s</span>
+          <div class="stream-heartbeat" title="live telemetry stream status (1 hz)">
+            <span class="heartbeat-dot" id="stream-heartbeat-dot" aria-hidden="true"></span>
+            <span class="heartbeat-label">heartbeat 1hz</span>
+          </div>
+        </div>
+
+        <div class="hud-metrics">
       <div class="metric-card">
-        <span class="metric-label">CPU Temp</span>
+        <span class="metric-label">cpu temp</span>
         <span class="metric-val" id="cpu-temp"><span class="skeleton-bar" style="width: 46px;"></span></span>
       </div>
       <div class="metric-card">
-        <span class="metric-label">CPU Load</span>
+        <span class="metric-label">cpu load</span>
         <span class="metric-val" id="cpu-usage"><span class="skeleton-bar" style="width: 38px;"></span></span>
       </div>
       <div class="metric-card">
-        <span class="metric-label">RAM</span>
+        <span class="metric-label">ram</span>
         <span class="metric-val" id="ram-usage"><span class="skeleton-bar" style="width: 38px;"></span></span>
       </div>
       <div class="metric-card">
-        <span class="metric-label">Uptime</span>
+        <span class="metric-label">uptime</span>
         <span class="metric-val" id="node-uptime"><span class="skeleton-bar" style="width: 42px;"></span></span>
       </div>
       
       <!-- receiver status metric -->
       <div class="metric-card receiver-metric">
         <div class="metric-label-row">
-          <span class="metric-label">Receiver</span>
-          <span class="help-trigger" tabindex="0" role="button" aria-label="Receiver Status Information">
+          <span class="metric-label">receiver</span>
+          <span class="help-trigger" tabindex="0" role="button" aria-label="receiver status information">
             ?
             <div class="status-legend-popover">
-              <span class="legend-title">Receiver Status</span>
+              <span class="legend-title">receiver status</span>
               <div class="legend-item">
                 <span class="legend-dot dot-online"></span>
-                <span class="legend-name">ONLINE</span>
-                <span class="legend-desc">Active, receiving live signals</span>
+                <span class="legend-name">online</span>
+                <span class="legend-desc">active, receiving live signals</span>
               </div>
               <div class="legend-item">
                 <span class="legend-dot dot-standby"></span>
-                <span class="legend-name">STANDBY</span>
-                <span class="legend-desc">Connected, currently paused</span>
+                <span class="legend-name">standby</span>
+                <span class="legend-desc">connected, currently paused</span>
               </div>
               <div class="legend-item">
                 <span class="legend-dot dot-init"></span>
-                <span class="legend-name">INITIALIZING</span>
-                <span class="legend-desc">Starting up, searching for signal</span>
+                <span class="legend-name">initializing</span>
+                <span class="legend-desc">starting up, searching for signal</span>
               </div>
               <div class="legend-item">
                 <span class="legend-dot dot-degraded"></span>
-                <span class="legend-name">DEGRADED</span>
-                <span class="legend-desc">Running, no recent signals</span>
+                <span class="legend-name">degraded</span>
+                <span class="legend-desc">running, no recent signals</span>
               </div>
               <div class="legend-item">
                 <span class="legend-dot dot-disc"></span>
-                <span class="legend-name">DISCONNECTED</span>
-                <span class="legend-desc">Tuner unplugged or not detected</span>
+                <span class="legend-name">disconnected</span>
+                <span class="legend-desc">tuner unplugged or not detected</span>
               </div>
             </div>
           </span>
@@ -108,49 +197,32 @@
         </div>
       </div>
     </div>
-  </header>
+      </div>
 
-  <!-- global status & emergency alerts -->
-  <div class="hud-alert-banner" id="hud-alert-banner" style="display: none;" role="alert" aria-live="assertive">
-    <div class="hud-alert-content" id="hud-alert-content"></div>
-  </div>
-
-  <!-- navigation tabs -->
-  <nav class="hud-nav" aria-label="Primary Navigation">
-    <button class="nav-tab active" data-tab="tab-radar" type="button">Radar</button>
-    <button class="nav-tab" data-tab="tab-resume" type="button">Resume</button>
-    <button class="nav-tab" data-tab="tab-specs" type="button">Specs</button>
-    <button class="nav-tab" data-tab="tab-telemetry" type="button">Telemetry</button>
-  </nav>
-
-  <!-- content container -->
-  <main class="hud-content">
-    
-    <!-- tab 1: radar -->
-    <div id="tab-radar" class="tab-pane active hud-main">
-      <section id="map" class="map-viewport" aria-label="Interactive Map">
-        <!-- tactical scope overlay -->
+      <div class="radar-body-row">
+        <section id="map" class="map-viewport" aria-label="interactive map">
+        <!-- radar scope overlay -->
         <div class="radar-overlay-bar">
           <div class="radar-stat">
-            <span class="stat-lbl">Max Range</span>
+            <span class="stat-lbl">max range</span>
             <span class="stat-num" id="hud-max-range"><span class="skeleton-bar" style="width: 42px;"></span></span>
           </div>
-          <button class="radar-ctrl-btn active" id="toggle-trails-btn" type="button" title="Toggle transponder breadcrumb trails">TRAILS: ON</button>
-          <button class="radar-ctrl-btn" id="follow-target-btn" type="button" title="Lock camera onto selected aircraft and follow movement">
-            <span class="btn-label-full">FOLLOW</span>
-            <span class="btn-label-short">FOLLOW</span>
+          <button class="radar-ctrl-btn active" id="toggle-trails-btn" type="button" title="toggle transponder breadcrumb trails">trails: on</button>
+          <button class="radar-ctrl-btn" id="follow-target-btn" type="button" title="lock camera onto selected aircraft and follow movement">
+            <span class="btn-label-full">follow</span>
+            <span class="btn-label-short">follow</span>
           </button>
-          <button class="radar-ctrl-btn" id="recenter-map-btn" type="button" title="Center map on station origin (Bay Area)">HOME</button>
+          <button class="radar-ctrl-btn" id="recenter-map-btn" type="button" title="center map on station origin (bay area)">home</button>
           <div class="radar-keybinds-wrap">
-            <button class="radar-ctrl-btn keybinds-btn" id="radar-keybinds-btn" type="button" title="Keyboard Controls" aria-label="Keyboard Controls">KEYS</button>
+            <button class="radar-ctrl-btn keybinds-btn" id="radar-keybinds-btn" type="button" title="keyboard controls" aria-label="keyboard controls">keys</button>
             <div class="keybinds-popover" id="keybinds-popover">
-              <span class="legend-title">Keyboard Controls</span>
-              <div class="keybind-row"><span class="key-combo">W A S D / Arrows</span><span class="key-desc">Pan map</span></div>
-              <div class="keybind-row"><span class="key-combo">+ / -</span><span class="key-desc">Zoom in / out</span></div>
-              <div class="keybind-row"><span class="key-combo">H</span><span class="key-desc">Home (Bay Area)</span></div>
-              <div class="keybind-row"><span class="key-combo">F</span><span class="key-desc">Follow aircraft</span></div>
-              <div class="keybind-row"><span class="key-combo">T</span><span class="key-desc">Toggle trails</span></div>
-              <div class="keybind-row"><span class="key-combo">Esc</span><span class="key-desc">Deselect contact</span></div>
+              <span class="legend-title">keyboard controls</span>
+              <div class="keybind-row"><span class="key-combo">w a s d / arrows</span><span class="key-desc">pan map</span></div>
+              <div class="keybind-row"><span class="key-combo">+ / -</span><span class="key-desc">zoom in / out</span></div>
+              <div class="keybind-row"><span class="key-combo">h</span><span class="key-desc">home (bay area)</span></div>
+              <div class="keybind-row"><span class="key-combo">f</span><span class="key-desc">follow aircraft</span></div>
+              <div class="keybind-row"><span class="key-combo">t</span><span class="key-desc">toggle trails</span></div>
+              <div class="keybind-row"><span class="key-combo">esc</span><span class="key-desc">deselect contact</span></div>
             </div>
           </div>
         </div>
@@ -159,13 +231,13 @@
       <!-- sidebar -->
       <aside class="sidebar" id="sidebar">
         <!-- mobile slide-up sheet handle bar (visible <= 900px) -->
-        <div class="sheet-handle-bar" id="sheet-handle-bar" role="button" tabindex="0" aria-label="Toggle Aircraft Inspector Sheet" aria-expanded="false">
+        <div class="sheet-handle-bar" id="sheet-handle-bar" role="button" tabindex="0" aria-label="toggle aircraft inspector sheet" aria-expanded="false">
           <div class="sheet-handle-info">
-            <span class="sheet-handle-title" id="sheet-summary-callsign">AIRCRAFT</span>
-            <span class="sheet-handle-meta" id="sheet-summary-meta">SELECT AIRCRAFT</span>
+            <span class="sheet-handle-title" id="sheet-summary-callsign">aircraft</span>
+            <span class="sheet-handle-meta" id="sheet-summary-meta">select aircraft</span>
           </div>
-          <button class="sheet-toggle-btn" id="sheet-toggle-btn" type="button" aria-label="Toggle inspector sheet height">
-            <span class="sheet-toggle-text" id="sheet-toggle-text">EXPAND</span>
+          <button class="sheet-toggle-btn" id="sheet-toggle-btn" type="button" aria-label="toggle inspector sheet height">
+            <span class="sheet-toggle-text" id="sheet-toggle-text">expand</span>
             <svg class="sheet-chevron-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd"/>
             </svg>
@@ -173,8 +245,8 @@
         </div>
 
         <div class="sidebar-header">
-          <h3 class="sidebar-title">Selected Aircraft</h3>
-          <span class="target-badge" id="target-callsign">NONE</span>
+          <h3 class="sidebar-title">selected aircraft</h3>
+          <span class="target-badge" id="target-callsign">none</span>
         </div>
 
         <div class="photo-container" id="photo-box">
@@ -182,87 +254,86 @@
             <svg class="flight-prompt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
             </svg>
-            <p class="flight-prompt-title">No Aircraft Selected</p>
-            <p class="flight-prompt-desc">Click an aircraft on the map to view live details and photos.</p>
+            <p class="flight-prompt-title">no aircraft selected</p>
+            <p class="flight-prompt-desc">click an aircraft on the map to view live details and photos.</p>
           </div>
         </div>
 
         <div class="sidebar-grid">
           <div class="field field-full">
-            <span class="field-label">Model</span>
+            <span class="field-label">model</span>
             <span class="field-val" id="target-model"><span class="skeleton-bar" style="width: 72px;"></span></span>
           </div>
           <div class="field">
-            <span class="field-label">Address</span>
+            <span class="field-label">address</span>
             <span class="field-val" id="target-hex"><span class="skeleton-bar" style="width: 52px;"></span></span>
           </div>
           <div class="field">
-            <span class="field-label">Altitude</span>
+            <span class="field-label">altitude</span>
             <span class="field-val" id="target-alt"><span class="skeleton-bar" style="width: 60px;"></span></span>
           </div>
           <div class="field">
-            <span class="field-label">V-Rate</span>
+            <span class="field-label">v-rate</span>
             <span class="field-val" id="target-vrate"><span class="skeleton-bar" style="width: 65px;"></span></span>
           </div>
           <div class="field">
-            <span class="field-label">Speed</span>
+            <span class="field-label">speed</span>
             <span class="field-val" id="target-speed"><span class="skeleton-bar" style="width: 48px;"></span></span>
           </div>
           <div class="field">
-            <span class="field-label">Heading</span>
+            <span class="field-label">heading</span>
             <span class="field-val" id="target-track"><span class="skeleton-bar" style="width: 36px;"></span></span>
           </div>
           <div class="field">
-            <span class="field-label">Squawk</span>
+            <span class="field-label">squawk</span>
             <span class="field-val" id="target-squawk"><span class="skeleton-bar" style="width: 40px;"></span></span>
           </div>
           <div class="field">
-            <span class="field-label">Target Alt</span>
+            <span class="field-label">target alt</span>
             <span class="field-val" id="target-sel-alt"><span class="skeleton-bar" style="width: 60px;"></span></span>
           </div>
           <div class="field">
-            <span class="field-label">Distance</span>
+            <span class="field-label">distance</span>
             <span class="field-val" id="target-dist"><span class="skeleton-bar" style="width: 54px;"></span></span>
           </div>
           <div class="field">
-            <span class="field-label">Signal</span>
+            <span class="field-label">signal</span>
             <span class="field-val" id="target-rssi"><span class="skeleton-bar" style="width: 58px;"></span></span>
           </div>
           <div class="field">
-            <span class="field-label">Last Seen</span>
+            <span class="field-label">last seen</span>
             <span class="field-val" id="target-seen"><span class="skeleton-bar" style="width: 46px;"></span></span>
           </div>
         </div>
 
-        <!-- live flight profile graph (Chart.js alt_baro over time) -->
+        <!-- live flight profile graph -->
         <div class="sidebar-profile-card" id="flight-profile-box">
           <div class="profile-card-header">
             <div>
-              <span class="profile-card-title">Flight Profile</span>
-              <span class="profile-card-subtitle" id="profile-sub-lbl">Altitude History</span>
+              <span class="profile-card-title">flight profile</span>
             </div>
             <div class="profile-status-wrap">
-              <span class="profile-trend-badge badge-level" id="profile-trend-badge">LEVEL</span>
+              <span class="profile-trend-badge badge-level" id="profile-trend-badge">level</span>
             </div>
           </div>
           <div class="profile-chart-viewport">
             <canvas id="altitude-profile-chart" height="52"></canvas>
             <div class="profile-chart-empty" id="profile-chart-empty">
-              <span class="chart-empty-lbl">SELECT AIRCRAFT</span>
+              <span class="chart-empty-lbl">select aircraft</span>
             </div>
           </div>
           <div class="profile-stats-strip">
             <div class="profile-stat-box">
-              <span class="profile-stat-k">Floor</span>
-              <span class="profile-stat-v" id="profile-stat-min">-- FT</span>
+              <span class="profile-stat-k">floor</span>
+              <span class="profile-stat-v" id="profile-stat-min">-- ft</span>
             </div>
             <div class="profile-stat-box">
-              <span class="profile-stat-k">Ceiling</span>
-              <span class="profile-stat-v" id="profile-stat-max">-- FT</span>
+              <span class="profile-stat-k">ceiling</span>
+              <span class="profile-stat-v" id="profile-stat-max">-- ft</span>
             </div>
             <div class="profile-stat-box">
-              <span class="profile-stat-k">Delta</span>
-              <span class="profile-stat-v" id="profile-stat-delta">-- FT</span>
+              <span class="profile-stat-k">delta</span>
+              <span class="profile-stat-v" id="profile-stat-delta">-- ft</span>
             </div>
           </div>
         </div>
@@ -271,10 +342,10 @@
         <div class="sidebar-contacts-panel" id="sidebar-contacts-panel">
           <div class="contacts-panel-header" id="sidebar-contacts-toggle" role="button" tabindex="0" aria-expanded="true" title="Click to collapse / expand contact list">
             <div class="contacts-header-left">
-              <span class="contacts-title">Active Contacts</span>
+              <span class="contacts-title">active contacts</span>
               <span class="contacts-badge" id="sidebar-contacts-count">0</span>
             </div>
-            <button class="contacts-collapse-btn" type="button" aria-label="Toggle contact list">
+            <button class="contacts-collapse-btn" type="button" aria-label="toggle contact list">
               <svg class="chevron-svg" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
               </svg>
@@ -285,10 +356,10 @@
               <table class="sidebar-contacts-table">
                 <thead>
                   <tr>
-                    <th>Callsign / Address</th>
-                    <th>Altitude</th>
-                    <th>Speed</th>
-                    <th>Distance</th>
+                    <th>callsign / address</th>
+                    <th>altitude</th>
+                    <th>speed</th>
+                    <th>distance</th>
                   </tr>
                 </thead>
                 <tbody id="sidebar-aircraft-table-body">
@@ -312,43 +383,44 @@
         </div>
 
       </aside>
+      </div>
     </div>
 
-    <!-- tab 2: resume -->
-    <div id="tab-resume" class="tab-pane resume-container dossier-container">
-      <div class="resume-wrapper dossier-wrapper">
+    <!-- tab 2: portfolio -->
+    <div id="tab-portfolio" class="tab-pane portfolio-container">
+      <div class="portfolio-dashboard">
 
         <!-- bio header -->
-        <div class="resume-card dossier-card resume-header dossier-header">
-          <div class="resume-bio dossier-bio">
-            <h2 class="resume-name dossier-name">Rishab Yekaldevi</h2>
-            <div class="resume-title dossier-title">Freshman Aerospace Engineer @ San José State University</div>
-            <p class="resume-sub dossier-sub">
-              Aerospace engineering student focused on multi-stage high-altitude rocketry, aerodynamic package design, 
-              autonomous robotics, and edge telemetry systems. Active in SJSU HARP, Formula SAE Aerodynamics, and FIRST Robotics.
+        <div class="telem-panel resume-header">
+          <div class="resume-bio">
+            <h1 class="resume-name">rishab yekaldevi</h1>
+            <p class="resume-title">aerospace engineering student · san josé state university</p>
+            <p class="resume-sub">
+              aerospace engineering student focused on multi-stage high-altitude rocketry, aerodynamic package design, 
+              autonomous robotics, and edge telemetry systems. active in sjsu harp, formula sae aerodynamics, and first robotics.
             </p>
-            <div class="resume-contacts dossier-contacts">
-              <span class="resume-contact-item dossier-contact-item">
+            <div class="resume-contacts">
+              <span class="resume-contact-item">
                 <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 21s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 7.2c0 7.3-8 11.8-8 11.8z"/>
                   <circle cx="12" cy="10" r="3"/>
                 </svg>
-                San José, CA
+                san josé, ca
               </span>
-              <span class="resume-contact-item dossier-contact-item">
+              <span class="resume-contact-item">
                 <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                   <polyline points="22,6 12,13 2,6"/>
                 </svg>
                 <a href="mailto:rishab.yekaldevi@sjsu.edu">rishab.yekaldevi@sjsu.edu</a>
               </span>
-              <span class="resume-contact-item dossier-contact-item">
+              <span class="resume-contact-item">
                 <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
                 <a href="tel:+13417580431">+1 (341) - 758 - 0431</a>
               </span>
-              <span class="resume-contact-item dossier-contact-item">
+              <span class="resume-contact-item">
                 <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
                   <rect x="2" y="9" width="4" height="12"/>
@@ -356,188 +428,192 @@
                 </svg>
                 <a href="https://linkedin.com/in/rishabyk" target="_blank" rel="noopener noreferrer">linkedin.com/in/rishabyk ↗</a>
               </span>
+              <span class="resume-contact-item">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+                <a href="https://github.com/rishabyk" target="_blank" rel="noopener noreferrer">github.com/rishabyk ↗</a>
+              </span>
             </div>
           </div>
-          <div class="resume-actions dossier-actions">
+          <div class="resume-actions">
             <a href="resume.pdf" download="Rishab_Yekaldevi_Resume.pdf" class="hud-btn hud-btn-primary">
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
-              Download Resume (PDF)
-            </a>
-            <a href="https://linkedin.com/in/rishabyk" target="_blank" rel="noopener noreferrer" class="hud-btn">
-              LinkedIn ↗
-            </a>
-            <a href="https://github.com/rishabyk" target="_blank" rel="noopener noreferrer" class="hud-btn">
-              GitHub Profile ↗
+              download resume (pdf)
             </a>
           </div>
         </div>
 
         <!-- education -->
-        <div class="dossier-card">
-          <h3 class="card-heading">Education</h3>
+        <div class="telem-panel">
+          <div class="telem-panel-header">
+            <span class="telem-panel-title">// education</span>
+          </div>
           <div class="project-list">
             <div class="project-entry">
               <div class="project-head">
-                <span class="project-title">San José State University</span>
-                <span class="project-date">August 2026 – Present</span>
+                <span class="project-title">san josé state university</span>
+                <span class="project-date">august 2026 – present</span>
               </div>
-              <span class="entry-org">B.S. Aerospace Engineering</span>
+              <span class="entry-org">b.s. aerospace engineering · division of engineering</span>
             </div>
 
             <div class="project-entry">
               <div class="project-head">
-                <span class="project-title">College of Alameda</span>
-                <span class="project-date">July 2022 – June 2026</span>
+                <span class="project-title">college of alameda</span>
+                <span class="project-date">july 2022 – june 2026</span>
               </div>
-              <span class="entry-org">A.S. Mathematics, A.A.-T Economics &amp; CAL-GETC</span>
+              <span class="entry-org">a.s. mathematics, a.a.-t economics &amp; cal-getc · 3.75+ gpa (highest honors)</span>
               <ul class="entry-bullets">
-                <li class="bullet-item">Earned concurrently with high school diploma via Peralta CCD dual enrollment (3.75 GPA+, Highest Honors).</li>
+                <li class="bullet-item">earned concurrently with high school diploma via peralta ccd dual enrollment.</li>
               </ul>
             </div>
 
             <div class="project-entry">
               <div class="project-head">
-                <span class="project-title">Alameda Science &amp; Technology Institute</span>
-                <span class="project-date">July 2022 – June 2026</span>
+                <span class="project-title">alameda science &amp; technology institute</span>
+                <span class="project-date">july 2022 – june 2026</span>
               </div>
-              <span class="entry-org">High School Diploma</span>
-              <ul class="entry-bullets">
-                <li class="bullet-item">Highest Honors all 4 years (3.80 GPA+)</li>
-              </ul>
+              <span class="entry-org">high school diploma · 3.80+ gpa (highest honors all 4 years)</span>
             </div>
           </div>
         </div>
 
         <!-- key skills matrix -->
-        <div class="dossier-card">
-          <h3 class="card-heading">Key Skills</h3>
+        <div class="telem-panel">
+          <div class="telem-panel-header">
+            <span class="telem-panel-title">// key skills</span>
+          </div>
           <div class="skills-grid">
             <div class="skill-category">
-              <span class="skill-group-title">Engineering</span>
-              <ul class="skill-list">
-                <li class="skill-item">SolidWorks</li>
-                <li class="skill-item">Autodesk Fusion</li>
-                <li class="skill-item">Onshape</li>
-                <li class="skill-item">MATLAB</li>
-                <li class="skill-item">OpenRocket</li>
-              </ul>
+              <span class="skill-group-title">// engineering</span>
+              <div class="skill-chip-wrap">
+                <span class="skill-chip">solidworks</span>
+                <span class="skill-chip">autodesk fusion</span>
+                <span class="skill-chip">onshape</span>
+                <span class="skill-chip">matlab</span>
+                <span class="skill-chip">openrocket</span>
+              </div>
             </div>
             <div class="skill-category">
-              <span class="skill-group-title">Manufacturing</span>
-              <ul class="skill-list">
-                <li class="skill-item">3D Printing (Cura, PrusaSlicer, Bambu Studio)</li>
-                <li class="skill-item">Soldering</li>
-                <li class="skill-item">Machining</li>
-                <li class="skill-item">Circuit Design</li>
-                <li class="skill-item">Hand &amp; Power Tools</li>
-              </ul>
+              <span class="skill-group-title">// manufacturing</span>
+              <div class="skill-chip-wrap">
+                <span class="skill-chip">3d printing (cura, bambu)</span>
+                <span class="skill-chip">soldering</span>
+                <span class="skill-chip">machining</span>
+                <span class="skill-chip">circuit design</span>
+                <span class="skill-chip">hand &amp; power tools</span>
+              </div>
             </div>
             <div class="skill-category">
-              <span class="skill-group-title">Software &amp; Systems</span>
-              <ul class="skill-list">
-                <li class="skill-item">Java (Command-Based Subsystems)</li>
-                <li class="skill-item">Kotlin (Robotics Architecture)</li>
-                <li class="skill-item">Python &amp; Linux (Arbitrator Edge Node)</li>
-                <li class="skill-item">Git &amp; Software Architecture</li>
-              </ul>
+              <span class="skill-group-title">// software &amp; systems</span>
+              <div class="skill-chip-wrap">
+                <span class="skill-chip">java (command-based)</span>
+                <span class="skill-chip">kotlin (robotics architecture)</span>
+                <span class="skill-chip">python &amp; linux (arbitrator edge)</span>
+                <span class="skill-chip">git &amp; software architecture</span>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- experience -->
-        <div class="dossier-card">
-          <h3 class="card-heading">Experience</h3>
+        <div class="telem-panel">
+          <div class="telem-panel-header">
+            <span class="telem-panel-title">// experience</span>
+          </div>
           <div class="project-list">
             <div class="project-entry">
               <div class="project-head">
-                <span class="project-title">High Altitude Rocket Project (HARP) | Aerodynamics Team</span>
-                <span class="project-date">August 2026 – Present</span>
+                <span class="project-title">high altitude rocket project (harp)</span>
+                <span class="project-date">august 2026 – present</span>
               </div>
-              <span class="entry-org">San José State University</span>
+              <span class="entry-org">aerodynamics team · san josé state university</span>
               <p class="project-desc">
-                Selected for an exclusive 10-person research and engineering team to design and fabricate a multi-stage rocket aiming for the Kármán line.
+                selected for an exclusive 10-person research and engineering team to design and fabricate a multi-stage rocket aiming for the kármán line.
               </p>
             </div>
 
             <div class="project-entry">
               <div class="project-head">
-                <span class="project-title">Formula SAE (FSAE) | Aerodynamics Team</span>
-                <span class="project-date">August 2026 – Present</span>
+                <span class="project-title">formula sae (fsae)</span>
+                <span class="project-date">august 2026 – present</span>
               </div>
-              <span class="entry-org">San José State University</span>
+              <span class="entry-org">aerodynamics team · san josé state university</span>
               <p class="project-desc">
-                Collaborate with the aerodynamics subteam to design, test, and manufacture aero packages for a highly competitive formula-style race car.
+                collaborate with the aerodynamics subteam to design, test, and manufacture aero packages for a highly competitive formula-style race car.
               </p>
             </div>
 
             <div class="project-entry">
               <div class="project-head">
-                <span class="project-title">Team 4186 Alameda Aztechs | Mechanical &amp; Programming Lead</span>
-                <span class="project-date">January 2022 – June 2026</span>
+                <span class="project-title">team 4186 alameda aztechs</span>
+                <span class="project-date">january 2022 – june 2026</span>
               </div>
-              <span class="entry-org">FIRST Robotics Championship</span>
+              <span class="entry-org">mechanical &amp; programming lead · first robotics (sf regional finalist)</span>
               <ul class="entry-bullets">
-                <li class="bullet-item">Spearheaded the transition from a Kotlin H-drive to a Java command-based Swerve drive, completely segmenting individual subsystems to create the team's most successful robot in 13 years.</li>
-                <li class="bullet-item">Engineered and CADed a completely unique wave drive actuator system in Onshape to vertically compact motors, winning a prestigious engineering award.</li>
-                <li class="bullet-item">Helped lead the team to 2nd place overall out of 60+ teams as San Francisco Regional Finalists by bridging mechanical hardware with autonomous software routines.</li>
-                <li class="bullet-item">Pioneered documentation standards for software architecture and taught Onshape to incoming programmers to improve cross-functional team communication.</li>
+                <li class="bullet-item">spearheaded the transition from a kotlin h-drive to a java command-based swerve drive, segmenting individual subsystems to create the team's most successful robot in 13 years.</li>
+                <li class="bullet-item">engineered and cad-modeled a unique wave drive actuator system in onshape to vertically compact motors, winning an engineering award.</li>
+                <li class="bullet-item">helped lead the team to 2nd place overall out of 60+ teams as san francisco regional finalists by bridging mechanical hardware with autonomous software routines.</li>
+                <li class="bullet-item">pioneered documentation standards for software architecture and taught onshape to incoming programmers to improve cross-functional team communication.</li>
               </ul>
             </div>
           </div>
         </div>
 
         <!-- projects -->
-        <div class="dossier-card">
-          <h3 class="card-heading">Projects</h3>
+        <div class="telem-panel">
+          <div class="telem-panel-header">
+            <span class="telem-panel-title">// projects</span>
+          </div>
           <div class="project-list">
             <div class="project-entry">
               <div class="project-head">
-                <span class="project-title">Level 1 (L1) High-Power Rocketry Certification</span>
-                <span class="project-date">September 2026 – Present</span>
+                <span class="project-title">level 1 (l1) high-power rocketry certification</span>
+                <span class="project-date">september 2026 – present</span>
               </div>
-              <span class="entry-org">San José State University</span>
+              <span class="entry-org">san josé state university · openrocket</span>
               <p class="project-desc">
-                Designing and fabricating a custom high-power rocket to achieve L1 certification, utilizing OpenRocket to accurately simulate aerodynamic forces, flight stability, and target apogee.
+                designing and fabricating a custom high-power rocket to achieve l1 certification, utilizing openrocket to simulate aerodynamic forces, flight stability, and target apogee.
               </p>
             </div>
 
             <div class="project-entry">
               <div class="project-head">
-                <span class="project-title">Tracked Autonomous UAV | Project Lead</span>
-                <span class="project-date">January 2025 – June 2025</span>
+                <span class="project-title">tracked autonomous uav</span>
+                <span class="project-date">january 2025 – june 2025</span>
               </div>
-              <span class="entry-org">Alameda Science &amp; Technology Institute (ASTI)</span>
+              <span class="entry-org">project lead · onshape cad · $500 sponsorship</span>
               <ul class="entry-bullets">
-                <li class="bullet-item">Designed a modular, multi-purpose tracked chassis using parametric modeling in Onshape, presenting the CAD model to the club advisor to secure a $500 project sponsorship, 6kg of filament, and electronic components.</li>
-                <li class="bullet-item">Directed a 7-person team through the full product lifecycle, from 3D printing and circuit assembly to integrating a custom motorized turret intended for community use.</li>
+                <li class="bullet-item">designed a modular, multi-purpose tracked chassis using parametric modeling in onshape, presenting the cad model to the club advisor to secure a $500 project sponsorship, 6kg of filament, and electronic components.</li>
+                <li class="bullet-item">directed a 7-person team through the full product lifecycle, from 3d printing and circuit assembly to integrating a custom motorized turret intended for community use.</li>
               </ul>
             </div>
 
             <div class="project-entry">
               <div class="project-head">
-                <span class="project-title">Custom FPV Drone &amp; STEM Leadership</span>
-                <span class="project-date">August 2025 – June 2026</span>
+                <span class="project-title">custom fpv drone &amp; stem leadership</span>
+                <span class="project-date">august 2025 – june 2026</span>
               </div>
-              <span class="entry-org">Alameda Science &amp; Technology Institute (ASTI)</span>
+              <span class="entry-org">fpv club founder · vp stem club</span>
               <ul class="entry-bullets">
-                <li class="bullet-item">Founded ASTI's first FPV Club (serving as Vice President of STEM Club), designing, building, and programming a custom drone from scratch to serve as the baseline curriculum.</li>
-                <li class="bullet-item">Mentored students across campus through hands-on workshops, teaching advanced manufacturing techniques (3D printing, circuit assembly, sublimation) to support diverse, student-led STEM projects.</li>
+                <li class="bullet-item">founded asti's first fpv club (serving as vice president of stem club), designing, building, and programming a custom drone from scratch to serve as baseline curriculum.</li>
+                <li class="bullet-item">mentored students across campus through hands-on workshops, teaching manufacturing techniques (3d printing, circuit assembly, sublimation) to support student-led stem projects.</li>
               </ul>
             </div>
 
             <div class="project-entry">
               <div class="project-head">
-                <span class="project-title">Arbitrator — Edge ADS-B Telemetry Station</span>
+                <span class="project-title">arbitrator — edge ads-b telemetry station</span>
                 <span class="project-date">2026</span>
               </div>
-              <span class="entry-org">San José / Bay Area</span>
+              <span class="entry-org">raspberry pi 5 · 1090 mhz · fastapi &amp; sqlite</span>
               <p class="project-desc">
-                Live aircraft tracking station running on Raspberry Pi 5. Decodes Mode-S signals at 1090 MHz, 
-                streams telemetry via FastAPI, displays aircraft on a live map with trails, and fetches aircraft photos.
+                live aircraft tracking station running on raspberry pi 5. decodes mode-s signals at 1090 mhz, streams telemetry via fastapi, displays aircraft on a live map with trails, and fetches aircraft photos.
               </p>
             </div>
           </div>
@@ -548,94 +624,116 @@
 
     <!-- tab 3: specs -->
     <div id="tab-specs" class="tab-pane specs-container">
-      <div class="specs-wrapper">
+      <!-- specs ribbon -->
+      <div class="node-telemetry-ribbon" aria-label="arbitrator station specifications">
+        <div class="node-brand">
+          <span class="node-id-tag">station specs</span>
+          <span class="node-hw-tag">rtl-sdr v4 · 1090 mhz ads-b architecture</span>
+          <div class="stream-heartbeat" title="live pipeline operational">
+            <span class="heartbeat-dot" aria-hidden="true"></span>
+            <span class="heartbeat-label">pipeline active</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="specs-dashboard">
 
         <!-- architecture pipeline -->
-        <div class="dossier-card">
-          <h3 class="card-heading">How It Works: Signal & Data Pipeline</h3>
+        <div class="telem-panel">
+          <div class="telem-panel-header">
+            <span class="telem-panel-title">// signal &amp; data pipeline</span>
+          </div>
           <div class="pipeline-flow">
             <div class="pipeline-step">
-              <span class="step-num">STAGE 01</span>
-              <span class="step-title">Antenna</span>
-              <span class="step-desc">1090 MHz antenna captures raw radio signals from nearby aircraft</span>
+              <span class="step-num">stage 01</span>
+              <span class="step-title">antenna</span>
+              <span class="step-desc">omni-directional antenna captures raw rf pulses from civilian transponders at 1090 mhz.</span>
             </div>
             <span class="pipeline-arrow" aria-hidden="true">→</span>
             <div class="pipeline-step">
-              <span class="step-num">STAGE 02</span>
-              <span class="step-title">USB Tuner</span>
-              <span class="step-desc">RTL-SDR v4 tuner digitizes radio waves at 2.4 million samples per second</span>
+              <span class="step-num">stage 02</span>
+              <span class="step-title">usb tuner</span>
+              <span class="step-desc">rtl-sdr v4 direct sampling tuner digitizes radio waves at 2.4 million raw samples per second.</span>
             </div>
             <span class="pipeline-arrow" aria-hidden="true">→</span>
             <div class="pipeline-step">
-              <span class="step-num">STAGE 03</span>
-              <span class="step-title">Decoder</span>
-              <span class="step-desc">readsb decodes aircraft data, validates messages, and tracks positions</span>
+              <span class="step-num">stage 03</span>
+              <span class="step-title">decoder</span>
+              <span class="step-desc">readsb demodulates 112-bit mode-s messages, validates parity, and computes true state vectors.</span>
             </div>
             <span class="pipeline-arrow" aria-hidden="true">→</span>
             <div class="pipeline-step">
-              <span class="step-num">STAGE 04</span>
-              <span class="step-title">Web Server</span>
-              <span class="step-desc">FastAPI streams live aircraft positions and hardware health to this dashboard</span>
+              <span class="step-num">stage 04</span>
+              <span class="step-title">web server</span>
+              <span class="step-desc">fastapi streams aircraft positions, sqlite logs, and hardware telemetry to the dashboard at 1 hz.</span>
             </div>
           </div>
         </div>
 
         <!-- hardware specs -->
         <div class="specs-grid">
-          <div class="dossier-card">
-            <h3 class="card-heading">Computer Hardware</h3>
+          <div class="telem-panel">
+            <div class="telem-panel-header">
+              <span class="telem-panel-title">// computer hardware</span>
+            </div>
             <ul class="spec-list">
-              <li><span class="spec-key">Computer Model</span><span class="spec-val">Raspberry Pi 5 (8 GB RAM)</span></li>
-              <li><span class="spec-key">Processor</span><span class="spec-val">Quad-Core ARM Cortex-A76</span></li>
-              <li><span class="spec-key">Clock Speed</span><span class="spec-val">1.5 GHz – 2.4 GHz Dynamic</span></li>
-              <li><span class="spec-key">Cooling</span><span class="spec-val">Active PWM Fan & Aluminum Heatsink</span></li>
-              <li><span class="spec-key">Storage</span><span class="spec-val">NVMe M.2 Solid State Drive</span></li>
-              <li><span class="spec-key">Operating System</span><span class="spec-val">Debian Linux 12 (64-bit)</span></li>
-              <li><span class="spec-key">Linux Kernel</span><span class="spec-val">6.6.x-v8+ SMP</span></li>
+              <li><span class="spec-key">computer model</span><span class="spec-val">raspberry pi 5 · 8 gb</span></li>
+              <li><span class="spec-key">processor</span><span class="spec-val">arm cortex-a76 quad-core</span></li>
+              <li><span class="spec-key">clock speed</span><span class="spec-val">1.5 – 2.4 ghz dynamic</span></li>
+              <li><span class="spec-key">cooling</span><span class="spec-val">active pwm fan · aluminum heatsink</span></li>
+              <li><span class="spec-key">storage</span><span class="spec-val">nvme m.2 solid state</span></li>
+              <li><span class="spec-key">operating system</span><span class="spec-val">debian 12 linux (64-bit)</span></li>
+              <li><span class="spec-key">linux kernel</span><span class="spec-val">6.6.x smp</span></li>
             </ul>
           </div>
 
-          <div class="dossier-card">
-            <h3 class="card-heading">Radio & Receiver</h3>
+          <div class="telem-panel">
+            <div class="telem-panel-header">
+              <span class="telem-panel-title">// radio &amp; receiver</span>
+            </div>
             <ul class="spec-list">
-              <li><span class="spec-key">Tuner Chipset</span><span class="spec-val">Rafael Micro R828D + RTL2832U</span></li>
-              <li><span class="spec-key">Frequency</span><span class="spec-val">1090 MHz (Aircraft Transponder)</span></li>
-              <li><span class="spec-key">Sample Rate</span><span class="spec-val">2.4 MSPS Raw Quadrature</span></li>
-              <li><span class="spec-key">Clock Accuracy</span><span class="spec-val">0.5 PPM Temperature-Compensated</span></li>
-              <li><span class="spec-key">Antenna Filter</span><span class="spec-val">Bandpass Cavity Filter + LNA</span></li>
-              <li><span class="spec-key">Decoder Service</span><span class="spec-val">readsb Mode-S Daemon</span></li>
-              <li><span class="spec-key">Supported Protocols</span><span class="spec-val">Mode-S, ADS-B, ADS-R, TIS-B</span></li>
+              <li><span class="spec-key">tuner chipset</span><span class="spec-val">rafael micro r828d + rtl2832u</span></li>
+              <li><span class="spec-key">frequency</span><span class="spec-val">1090 mhz mode-s</span></li>
+              <li><span class="spec-key">sample rate</span><span class="spec-val">2.4 msps quadrature</span></li>
+              <li><span class="spec-key">clock accuracy</span><span class="spec-val">0.5 ppm tcxo</span></li>
+              <li><span class="spec-key">antenna filter</span><span class="spec-val">bandpass cavity + lna</span></li>
+              <li><span class="spec-key">decoder service</span><span class="spec-val">readsb mode-s daemon</span></li>
+              <li><span class="spec-key">supported protocols</span><span class="spec-val">ads-b · mode-s · tis-b</span></li>
             </ul>
           </div>
         </div>
 
         <!-- web platform & dashboard specs -->
         <div class="specs-grid">
-          <div class="dossier-card">
-            <h3 class="card-heading">Web Software & Stack</h3>
+          <div class="telem-panel">
+            <div class="telem-panel-header">
+              <span class="telem-panel-title">// software &amp; platform</span>
+            </div>
             <ul class="spec-list">
-              <li><span class="spec-key">Frontend Architecture</span><span class="spec-val">Vanilla ES6+ // Zero-Framework Overhead</span></li>
-              <li><span class="spec-key">Tactical Map Engine</span><span class="spec-val">Leaflet.js + Dark Avionics Carto Tiles</span></li>
-              <li><span class="spec-key">Profile Graph Engine</span><span class="spec-val">Chart.js 4.4 Real-Time Vector Stream</span></li>
-              <li><span class="spec-key">Backend Server</span><span class="spec-val">FastAPI (Python 3.13) + Uvicorn ASGI</span></li>
-              <li><span class="spec-key">Historical Database</span><span class="spec-val">SQLite 3 (WAL Mode, In-Memory Session Cache)</span></li>
-              <li><span class="spec-key">Photo Archive API</span><span class="spec-val">Planespotters.net REST Lookup (24-bit ICAO)</span></li>
-              <li><span class="spec-key">Telemetry Stream Cadence</span><span class="spec-val">1.0 Hz Live Polling + 8s Hourly Analytics</span></li>
-              <li><span class="spec-key">Design System</span><span class="spec-val">4pt / 8pt Scale // Monospace Tabular Numerics</span></li>
+              <li><span class="spec-key">frontend architecture</span><span class="spec-val">vanilla es6+ (zero-framework)</span></li>
+              <li><span class="spec-key">map engine</span><span class="spec-val">leaflet.js · dark carto tiles</span></li>
+              <li><span class="spec-key">profile graph engine</span><span class="spec-val">chart.js 4.4</span></li>
+              <li><span class="spec-key">backend server</span><span class="spec-val">fastapi · python 3.13 · uvicorn</span></li>
+              <li><span class="spec-key">historical database</span><span class="spec-val">sqlite 3 (wal mode)</span></li>
+              <li><span class="spec-key">photo archive api</span><span class="spec-val">planespotters.net rest api</span></li>
+              <li><span class="spec-key">telemetry cadence</span><span class="spec-val">1.0 hz live · 8s analytics</span></li>
+              <li><span class="spec-key">design system</span><span class="spec-val">4pt / 8pt scale · tabular mono</span></li>
             </ul>
           </div>
 
-          <div class="dossier-card">
-            <h3 class="card-heading">Dashboard Features</h3>
+          <div class="telem-panel">
+            <div class="telem-panel-header">
+              <span class="telem-panel-title">// dashboard features</span>
+            </div>
             <ul class="spec-list">
-              <li><span class="spec-key">Live Radar Tracking</span><span class="spec-val">True Heading Rotations, Trails & Range Rings</span></li>
-              <li><span class="spec-key">Target Inspector</span><span class="spec-val">10-Field Avionics CDU (Callsign, Alt, V/S, Squawk)</span></li>
-              <li><span class="spec-key">Vertical Flight Profile</span><span class="spec-val">Real-Time Altitude Trend Sparkline (Level/Climb/Desc)</span></li>
-              <li><span class="spec-key">Spotting Photo Archive</span><span class="spec-val">Automatic High-Res Aircraft Photography</span></li>
-              <li><span class="spec-key">Active Contacts Panel</span><span class="spec-val">Range-Sorted Table // Instant Map Panning</span></li>
-              <li><span class="spec-key">Anomaly & Alert Engine</span><span class="spec-val">7500/7600/7700 Squawk Intercept & Stale Tracking</span></li>
-              <li><span class="spec-key">Historical Traffic Analytics</span><span class="spec-val">24-Hour Traffic Histogram & Daily Records</span></li>
-              <li><span class="spec-key">Hardware Telemetry</span><span class="spec-val">SoC Junction Temp, Per-Core Load, NVMe Vitals</span></li>
+              <li><span class="spec-key">live radar tracking</span><span class="spec-val">true heading &amp; trail vectors</span></li>
+              <li><span class="spec-key">target inspector</span><span class="spec-val">10-field avionics cdu</span></li>
+              <li><span class="spec-key">vertical flight profile</span><span class="spec-val">sparkline altitude trend</span></li>
+              <li><span class="spec-key">spotting photo archive</span><span class="spec-val">planespotters integration</span></li>
+              <li><span class="spec-key">active contacts panel</span><span class="spec-val">range-sorted telemetry list</span></li>
+              <li><span class="spec-key">anomaly &amp; alert engine</span><span class="spec-val">7500 / 7600 / 7700 detection</span></li>
+              <li><span class="spec-key">historical traffic analytics</span><span class="spec-val">24-hour diurnal histogram</span></li>
+              <li><span class="spec-key">hardware telemetry</span><span class="spec-val">soc temperature &amp; cpu load</span></li>
             </ul>
           </div>
         </div>
@@ -644,93 +742,123 @@
     </div>
 
     <!-- tab 4: telemetry -->
-    <div id="tab-telemetry" class="tab-pane specs-container">
-      <div class="specs-wrapper">
+    <div id="tab-telemetry" class="tab-pane telemetry-container">
+      <!-- arbitrator telemetry ribbon -->
+      <div class="node-telemetry-ribbon" aria-label="arbitrator telemetry station hardware vitals">
+        <div class="node-brand">
+          <span class="node-id-tag">telemetry station</span>
+          <span class="node-hw-tag">raspberry pi 5 · hardware vitals &amp; flight logs</span>
+          <div class="stream-heartbeat" title="live telemetry stream status (1 hz)">
+            <span class="heartbeat-dot" aria-hidden="true"></span>
+            <span class="heartbeat-label">heartbeat 1hz</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="telemetry-dashboard">
 
         <!-- telemetry deep dive -->
         <div class="specs-grid">
           <!-- per-core load -->
-          <div class="dossier-card">
-            <h3 class="card-heading">CPU Core Usage</h3>
+          <div class="telem-panel">
+            <div class="telem-panel-header">
+              <span class="telem-panel-title">cpu core usage</span>
+            </div>
             <div class="bars-stack">
               <div class="bar-row">
-                <span class="bar-label">Core 0</span>
+                <span class="bar-label">core 0</span>
                 <div class="bar-track"><div class="bar-fill" id="core-bar-0" style="width: 0%;"></div></div>
                 <span class="bar-val" id="core-val-0"><span class="skeleton-bar" style="width: 28px;"></span></span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">Core 1</span>
+                <span class="bar-label">core 1</span>
                 <div class="bar-track"><div class="bar-fill" id="core-bar-1" style="width: 0%;"></div></div>
                 <span class="bar-val" id="core-val-1"><span class="skeleton-bar" style="width: 28px;"></span></span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">Core 2</span>
+                <span class="bar-label">core 2</span>
                 <div class="bar-track"><div class="bar-fill" id="core-bar-2" style="width: 0%;"></div></div>
                 <span class="bar-val" id="core-val-2"><span class="skeleton-bar" style="width: 28px;"></span></span>
               </div>
               <div class="bar-row">
-                <span class="bar-label">Core 3</span>
+                <span class="bar-label">core 3</span>
                 <div class="bar-track"><div class="bar-fill" id="core-bar-3" style="width: 0%;"></div></div>
                 <span class="bar-val" id="core-val-3"><span class="skeleton-bar" style="width: 28px;"></span></span>
               </div>
             </div>
 
-            <ul class="spec-list spec-list-inset">
-              <li><span class="spec-key">Clock Speed</span><span class="spec-val" id="telem-freq"><span class="skeleton-bar" style="width: 70px;"></span></span></li>
-              <li><span class="spec-key">Running Processes</span><span class="spec-val" id="telem-procs"><span class="skeleton-bar" style="width: 45px;"></span></span></li>
-              <li><span class="spec-key">System Load (1m / 5m / 15m)</span><span class="spec-val" id="telem-load"><span class="skeleton-bar" style="width: 110px;"></span></span></li>
-            </ul>
+            <div class="telem-field-grid">
+              <div class="field">
+                <span class="field-label">clock speed</span>
+                <span class="field-val" id="telem-freq"><span class="skeleton-bar" style="width: 70px;"></span></span>
+              </div>
+              <div class="field">
+                <span class="field-label">running processes</span>
+                <span class="field-val" id="telem-procs"><span class="skeleton-bar" style="width: 45px;"></span></span>
+              </div>
+              <div class="field field-full">
+                <span class="field-label">system load (1m / 5m / 15m)</span>
+                <span class="field-val" id="telem-load"><span class="skeleton-bar" style="width: 110px;"></span></span>
+              </div>
+            </div>
           </div>
 
           <!-- thermal history & resources -->
-          <div class="dossier-card">
-            <h3 class="card-heading">Temperature History & Memory</h3>
+          <div class="telem-panel">
+            <div class="telem-panel-header">
+              <span class="telem-panel-title">thermal history &amp; memory</span>
+              <span class="sparkline-label" id="sparkline-current">--.-°c</span>
+            </div>
             <div class="sparkline-box">
               <svg id="temp-sparkline" viewBox="0 0 300 65" preserveAspectRatio="none">
                 <polyline id="temp-sparkline-line" fill="none" stroke="var(--accent-info)" stroke-width="1.75" points="" />
               </svg>
-              <span class="sparkline-label" id="sparkline-current">--.-°C</span>
             </div>
 
-            <ul class="spec-list spec-list-inset">
-              <li><span class="spec-key">RAM Usage</span><span class="spec-val" id="telem-mem"><span class="skeleton-bar" style="width: 140px;"></span></span></li>
-              <li><span class="spec-key">Storage Space</span><span class="spec-val" id="telem-disk"><span class="skeleton-bar" style="width: 120px;"></span></span></li>
-              <li><span class="spec-key">Network Traffic</span><span class="spec-val" id="telem-net"><span class="skeleton-bar" style="width: 130px;"></span></span></li>
-            </ul>
+            <div class="telem-field-grid">
+              <div class="field">
+                <span class="field-label">ram usage</span>
+                <span class="field-val" id="telem-mem"><span class="skeleton-bar" style="width: 140px;"></span></span>
+              </div>
+              <div class="field">
+                <span class="field-label">storage space</span>
+                <span class="field-val" id="telem-disk"><span class="skeleton-bar" style="width: 120px;"></span></span>
+              </div>
+              <div class="field field-full">
+                <span class="field-label">network traffic</span>
+                <span class="field-val" id="telem-net"><span class="skeleton-bar" style="width: 130px;"></span></span>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- tab 4: historical sqlite logger widget -->
-        <div class="dossier-card historical-widget-card" id="historical-widget-card">
-          <div class="table-header-row hist-header-row">
-            <div>
-              <h3 class="card-heading card-heading-clean">Flight History & Logs</h3>
-            </div>
-            <div class="table-header-actions">
-              <span class="target-badge online" id="hist-db-badge">DATABASE ACTIVE</span>
-            </div>
+        <div class="telem-panel" id="historical-widget-card">
+          <div class="telem-panel-header">
+            <span class="telem-panel-title">flight history &amp; logs</span>
+            <span class="target-badge online" id="hist-db-badge">database active</span>
           </div>
 
           <!-- summary metrics row -->
           <div class="historical-metrics-grid">
             <div class="hist-card">
-              <span class="hist-label">Flights Tracked Today</span>
+              <span class="hist-label">flights tracked today</span>
               <span class="hist-val" id="hist-total-today"><span class="skeleton-bar" style="width: 44px;"></span></span>
             </div>
             <div class="hist-card">
-              <span class="hist-label">Unique Aircraft</span>
+              <span class="hist-label">unique aircraft</span>
               <span class="hist-val" id="hist-unique-today"><span class="skeleton-bar" style="width: 44px;"></span></span>
             </div>
             <div class="hist-card">
-              <span class="hist-label">Peak Traffic Hour</span>
+              <span class="hist-label">peak traffic hour</span>
               <span class="hist-val" id="hist-peak-hour"><span class="skeleton-bar" style="width: 80px;"></span></span>
             </div>
             <div class="hist-card">
-              <span class="hist-label">Highest Altitude Today</span>
+              <span class="hist-label">highest altitude today</span>
               <span class="hist-val" id="hist-max-alt"><span class="skeleton-bar" style="width: 60px;"></span></span>
             </div>
             <div class="hist-card">
-              <span class="hist-label">Total Flights Logged</span>
+              <span class="hist-label">total flights logged</span>
               <span class="hist-val" id="hist-all-time"><span class="skeleton-bar" style="width: 40px;"></span></span>
             </div>
           </div>
@@ -738,8 +866,8 @@
           <!-- diurnal hourly histogram -->
           <div class="hist-histogram-section">
             <div class="hist-histogram-header">
-              <span class="hist-histogram-title">24-Hour Flight Activity</span>
-              <span class="hist-histogram-unit">Flights / Hour (Local Time)</span>
+              <span class="hist-histogram-title">24-hour flight activity</span>
+              <span class="hist-histogram-unit">flights / hour (local time)</span>
             </div>
             <div class="hist-histogram-bars" id="hist-histogram-bars">
               <!-- 24 hourly bars generated by app.js -->
@@ -756,20 +884,19 @@
           <!-- recent archived flights table -->
           <div class="hist-recent-section">
             <div class="hist-recent-header">
-              <span class="hist-histogram-title">Recently Logged Flights</span>
-              <span class="table-subtitle">Completed flights that have left receiver range</span>
+              <span class="hist-histogram-title">recently logged flights</span>
             </div>
             <div class="table-scroll">
               <table class="sidebar-contacts-table hist-table">
                 <thead>
                   <tr>
-                    <th>Callsign</th>
-                    <th>ICAO Address</th>
-                    <th>Squawk</th>
-                    <th>First Seen</th>
-                    <th>Last Seen</th>
-                    <th>Time Tracked</th>
-                    <th>Max Altitude</th>
+                    <th>callsign</th>
+                    <th>icao address</th>
+                    <th>squawk</th>
+                    <th>first seen</th>
+                    <th>last seen</th>
+                    <th>time tracked</th>
+                    <th>max altitude</th>
                   </tr>
                 </thead>
                 <tbody id="hist-recent-tbody">
@@ -790,29 +917,25 @@
         </div>
 
         <!-- live transponder table -->
-        <div class="dossier-card" id="telemetry-table-card">
-          <div class="table-header-row">
-            <div>
-              <h3 class="card-heading card-heading-clean">Live Aircraft Contacts</h3>
-            </div>
-            <div class="table-header-actions">
-              <span class="target-badge" id="table-status-badge">STANDBY</span>
-            </div>
+        <div class="telem-panel" id="telemetry-table-card">
+          <div class="telem-panel-header">
+            <span class="telem-panel-title">live aircraft contacts</span>
+            <span class="target-badge" id="table-status-badge">standby</span>
           </div>
           <div class="table-scroll">
-              <table class="tactical-table">
+              <table class="contacts-table">
                 <thead>
                   <tr>
-                    <th>Callsign</th>
-                    <th>ICAO Address</th>
-                    <th>Squawk</th>
-                    <th>Altitude</th>
-                    <th>V-Rate</th>
-                    <th>Speed</th>
-                    <th>Track</th>
-                    <th>Distance</th>
-                    <th>Signal</th>
-                    <th>Last Seen</th>
+                    <th>callsign</th>
+                    <th>icao address</th>
+                    <th>squawk</th>
+                    <th>altitude</th>
+                    <th>v-rate</th>
+                    <th>speed</th>
+                    <th>track</th>
+                    <th>distance</th>
+                    <th>signal</th>
+                    <th>last seen</th>
                   </tr>
                 </thead>
                 <tbody id="aircraft-table-body">
@@ -849,9 +972,10 @@
     </div>
 
   </main>
+  </div> <!-- /.app-shell -->
 
   <!-- leaflet & app script -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="app.js?v=20261027_clean"></script>
+  <script src="app.js?v=20261103_overhaul"></script>
 </body>
 </html>

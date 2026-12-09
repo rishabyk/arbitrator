@@ -1,16 +1,22 @@
-/* radar map view */
+/* radar map view — active state only */
 
 #tab-radar.tab-pane.active {
-  display: flex;
+  display: flex !important;
   flex: 1;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  height: 100%;
 }
 
-.hud-main {
+.radar-body-row {
   display: flex;
   flex: 1;
   position: relative;
-  z-index: 1;
   overflow: hidden;
+  height: 100%;
+  width: 100%;
 }
 
 .map-viewport {
@@ -19,14 +25,39 @@
   background-color: var(--bg-canvas);
 }
 
-/* dark tile filters */
+/* map tiles — clean natural osm rendering */
 
 .leaflet-container {
   background-color: var(--bg-canvas) !important;
 }
 
 .dark-tiles {
-  filter: brightness(0.65) invert(1) contrast(2) hue-rotate(190deg) saturate(0.2);
+  /* dark mode friendly neutral map */
+  filter: invert(100%) grayscale(100%) brightness(72%) contrast(120%);
+}
+
+/* leaflet zoom controls themed for dark mode */
+.leaflet-bar {
+  border: 1px solid var(--border-default) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.leaflet-bar a {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.leaflet-bar a:hover {
+  background-color: var(--bg-card-hover) !important;
+  color: var(--accent-info) !important;
+}
+
+.leaflet-bar a:last-child {
+  border-bottom: none !important;
 }
 
 /* target sidebar */
@@ -37,11 +68,11 @@
   height: 100%;
   flex-shrink: 0;
   background-color: var(--bg-surface);
-  border-left: 1px solid var(--border-subtle);
+  border-left: 1px solid var(--border-default);
   display: flex;
   flex-direction: column;
-  padding: var(--space-3) var(--space-3);
-  gap: 6px;
+  padding: 12px;
+  gap: 10px;
   z-index: 1000;
   overflow-y: auto;
   overflow-x: hidden;
@@ -149,9 +180,9 @@
   min-height: 160px;
   max-height: 160px;
   flex-shrink: 0;
-  background-color: var(--bg-card);
+  background-color: rgba(0, 0, 0, 0.25);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -274,7 +305,7 @@
   bottom: var(--space-2);
   right: var(--space-2);
   font-size: 10px;
-  background: rgba(9, 13, 20, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   padding: 2px 6px;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
@@ -286,11 +317,10 @@
 .sidebar-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px 6px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 6px 8px;
+  gap: 2px 14px;
+  background: transparent;
+  border: none;
+  padding: 2px 0;
   flex-shrink: 0;
 }
 
@@ -298,12 +328,13 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: 2.5px 6px;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-subtle);
-  border: 1px solid transparent;
+  padding: 3px 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   min-height: 20px;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 
 .field.field-full {
@@ -320,39 +351,48 @@
 .field.field-alert-anomaly,
 .radar-stat.field-alert-anomaly,
 .metric-card.field-alert-anomaly {
-  background-color: var(--accent-danger-subtle);
-  border-color: rgba(248, 113, 113, 0.4);
+  border-bottom-color: rgba(248, 113, 113, 0.6);
+}
+
+.field.field-alert-anomaly .field-val {
+  color: var(--accent-danger) !important;
 }
 
 .field.field-alert-warn,
 .radar-stat.field-alert-warn,
 .metric-card.field-alert-warn {
-  background-color: var(--accent-warning-subtle);
-  border-color: rgba(251, 191, 36, 0.4);
+  border-bottom-color: rgba(251, 191, 36, 0.6);
+}
+
+.field.field-alert-warn .field-val {
+  color: var(--accent-warning) !important;
 }
 
 .field.field-alert-stale,
 .radar-stat.field-alert-stale,
 .metric-card.field-alert-stale {
-  background-color: var(--accent-danger-subtle);
-  border-color: rgba(248, 113, 113, 0.3);
+  border-bottom-color: rgba(248, 113, 113, 0.4);
+}
+
+.field.field-alert-stale .field-val {
+  color: var(--accent-danger) !important;
 }
 
 .field-label {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  letter-spacing: 0.03em;
   color: var(--text-muted);
-  line-height: 1.1;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
 .field-val {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--text-primary);
   display: inline-flex;
@@ -360,7 +400,7 @@
   min-height: 0;
   margin-top: 0;
   font-variant-numeric: tabular-nums;
-  line-height: 1.1;
+  line-height: 1.2;
   white-space: nowrap;
   transition: color var(--transition-fast);
 }
@@ -381,20 +421,27 @@
   width: 36px;
   height: 36px;
   overflow: visible !important;
-  fill: var(--accent-info);
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8));
+  fill: var(--plane-marker, #38bdf8);
+  filter: drop-shadow(0 2px 5px rgba(56, 189, 248, 0.45));
   transform-origin: center center;
+  transition: fill var(--transition-fast), filter var(--transition-fast);
 }
 
 .plane-svg path {
-  stroke: var(--bg-canvas);
+  stroke: #070b12;
   stroke-width: 1.5px;
   stroke-linejoin: round;
   paint-order: stroke fill;
 }
 
 .plane-svg.selected {
-  fill: var(--accent-warning);
+  fill: var(--plane-selected, #f59e0b);
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.7));
+}
+
+.plane-svg.selected path {
+  stroke: #070b12;
+  stroke-width: 1.8px;
 }
 
 .plane-svg.emergency {
@@ -409,7 +456,7 @@
   opacity: 0.4;
 }
 
-/* tactical scope dock */
+/* radar scope dock */
 
 .radar-overlay-bar {
   position: absolute;
@@ -419,11 +466,12 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  background-color: rgba(14, 20, 31, 0.92);
-  backdrop-filter: blur(8px);
+  background-color: rgba(17, 26, 40, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-default);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
 }
 
@@ -440,7 +488,7 @@
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
-  text-transform: uppercase;
+  text-transform: lowercase;
   letter-spacing: 0.03em;
   color: var(--text-muted);
 }
@@ -515,7 +563,7 @@
   bottom: calc(100% + var(--space-2));
   right: 0;
   width: 240px;
-  background-color: rgba(14, 20, 31, 0.98);
+  background-color: rgba(17, 26, 40, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-default);
@@ -572,32 +620,33 @@
 .sidebar-contacts-panel {
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
   overflow: hidden;
   flex: 1;
-  min-height: 170px;
-  transition: border-color var(--transition-fast);
+  min-height: 160px;
+  padding-top: 4px;
 }
 
 .contacts-panel-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 4px var(--space-3);
-  background-color: var(--bg-card);
+  padding: 4px 0;
+  background: transparent;
   cursor: pointer;
   user-select: none;
-  border-bottom: 1px solid var(--border-subtle);
-  height: 28px;
-  min-height: 28px;
+  border-bottom: none;
+  height: 26px;
+  min-height: 26px;
   flex-shrink: 0;
-  transition: background-color var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
 .contacts-panel-header:hover {
-  background-color: var(--bg-card-hover);
+  background: transparent;
 }
 
 .contacts-header-left {
@@ -700,7 +749,7 @@
   font-family: var(--font-sans);
   font-size: 9.5px;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: lowercase;
   letter-spacing: 0.04em;
   padding: 4px var(--space-2);
   border-bottom: 1px solid var(--border-subtle);
@@ -780,7 +829,7 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--text-primary);
-  text-transform: uppercase;
+  text-transform: lowercase;
 }
 
 .sheet-handle-meta {
@@ -806,7 +855,7 @@
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-transform: lowercase;
   flex-shrink: 0;
   transition: none;
 }
@@ -842,13 +891,13 @@
 .sidebar-profile-card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 5px 8px;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
+  padding: 6px 0 2px 0;
   flex-shrink: 0;
-  transition: border-color var(--transition-fast);
 }
 
 .profile-card-header {
@@ -866,14 +915,6 @@
   letter-spacing: 0.02em;
 }
 
-.profile-card-subtitle {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 8.5px;
-  color: var(--text-muted);
-  margin-top: 1px;
-}
-
 .profile-status-wrap {
   display: flex;
   align-items: center;
@@ -885,7 +926,7 @@
   font-weight: 600;
   padding: 1px 6px;
   border-radius: var(--radius-pill);
-  text-transform: uppercase;
+  text-transform: lowercase;
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
@@ -915,7 +956,7 @@
   height: 52px;
   min-height: 52px;
   max-height: 52px;
-  background-color: var(--bg-inset);
+  background-color: rgba(0, 0, 0, 0.25);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -934,7 +975,7 @@
   justify-content: center;
   padding: var(--space-2);
   text-align: center;
-  background-color: var(--bg-inset);
+  background-color: rgba(0, 0, 0, 0.25);
   pointer-events: none;
   opacity: 1;
   transition: opacity var(--transition-fast);
@@ -950,7 +991,7 @@
   font-weight: 500;
   color: var(--text-muted);
   letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-transform: lowercase;
 }
 
 .profile-stats-strip {
@@ -958,7 +999,7 @@
   grid-template-columns: 1fr 1fr 1fr;
   gap: var(--space-2);
   padding-top: 2px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: none;
 }
 
 .profile-stat-box {
@@ -971,7 +1012,7 @@
   font-family: var(--font-sans);
   font-size: 8.5px;
   font-weight: 500;
-  text-transform: uppercase;
+  text-transform: lowercase;
   letter-spacing: 0.03em;
   color: var(--text-muted);
 }
@@ -982,4 +1023,16 @@
   font-weight: 600;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
+}
+
+/* mobile adaptation for radar body container */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  .radar-body-row {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: block;
+    flex: 1;
+  }
 }

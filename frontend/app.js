@@ -15,7 +15,9 @@ let activeEmergencies = []; // list of aircraft squawking emergency codes
 const altitudeHistory = {}; // historical altitude points: hex -> array of readings
 let profileChart = null; // chart.js instance for altitude profile sparkline
 
-const STATION_COORDS = [37.7749, -122.3194]; // station receiver latitude and longitude
+const DEFAULT_MAP_CENTER = [37.5, -122.1]; // regional sf bay area map center
+const COLOR_PLANE_NORMAL   = '#38bdf8'; // luminous aero cyan matching site theme
+const COLOR_PLANE_SELECTED = '#f59e0b'; // pleasant warm aviation amber
 const FOLLOW_ZOOM_LEVEL = 13; // default zoom level when following a target
 const tempHistory    = []; // temperature reading ring buffer for thermal sparkline
 const MAX_HISTORY    = 60; // maximum points stored in temperature history buffer
@@ -30,7 +32,7 @@ const ANOMALY = {
   SQUAWK_EMERGENCY: ['7500', '7600', '7700'], // special icao emergency squawk codes
 };
 
-// detect mobile / phone device via touch, user agent, or screen width
+// make detect mobile / phone device via touch, user agent, or screen width
 function isMobileDevice() {
   if (typeof window === 'undefined') return false;
   // check for coarse pointer or touch screen
@@ -57,7 +59,7 @@ function collapseSheet() {
   if (sidebar) sidebar.classList.add('sheet-collapsed');
   // update accessibility attributes
   if (handleBar) handleBar.setAttribute('aria-expanded', 'false');
-  if (btnText) btnText.textContent = 'EXPAND';
+  if (btnText) btnText.textContent = 'expand';
   // trigger map resize to adjust viewport
   if (map) setTimeout(() => map.invalidateSize(), 180);
 }
@@ -70,7 +72,7 @@ function expandSheet() {
   if (sidebar) sidebar.classList.remove('sheet-collapsed');
   // update accessibility attributes
   if (handleBar) handleBar.setAttribute('aria-expanded', 'true');
-  if (btnText) btnText.textContent = 'DISMISS';
+  if (btnText) btnText.textContent = 'dismiss';
   // trigger map resize to adjust viewport
   if (map) setTimeout(() => map.invalidateSize(), 180);
 }
@@ -115,7 +117,7 @@ function applyDeviceMode() {
 // initialize tabular ticker slots
 function initTickerSlots() {
   // wrap numeric and metric text elements in ticker views for smooth tabular rendering
-  document.querySelectorAll('.field-val, .stat-num, .metric-val, .tactical-stat-val, .sparkline-stat-val').forEach((el) => {
+  document.querySelectorAll('.field-val, .stat-num, .metric-val, .contact-stat-val, .sparkline-stat-val').forEach((el) => {
     el.classList.add('ticker-slot');
     const txt = el.textContent.trim();
     if (txt) {
@@ -219,8 +221,8 @@ function updateAlertBanner() {
             <line x1="12" y1="8" x2="12" y2="12"></line>
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
           </svg>
-          <span class="alert-tag">Station Disconnected</span>
-          <span class="alert-text">Telemetry heartbeat lost</span>
+          <span class="alert-tag">station disconnected</span>
+          <span class="alert-text">telemetry heartbeat lost</span>
         </div>
       </div>
     `);
@@ -231,15 +233,15 @@ function updateAlertBanner() {
     activeEmergencies.forEach((ac) => {
       const sq = String(ac.squawk);
       // map squawk to standard icao emergency label
-      const emergencyLabel = sq === '7700' ? 'General Emergency'
-                           : sq === '7600' ? 'Radio Failure (NORDO)'
-                           : sq === '7500' ? 'Unlawful Interference (Hijack)'
-                           : 'Emergency';
+      const emergencyLabel = sq === '7700' ? 'general emergency'
+                           : sq === '7600' ? 'radio failure (nordo)'
+                           : sq === '7500' ? 'unlawful interference'
+                           : 'emergency';
       const callsign = ac.flight ? ac.flight.trim() : String(ac.hex || '').toUpperCase();
       const altStr = (ac.alt_baro !== null && ac.alt_baro !== undefined && !isNaN(ac.alt_baro))
-        ? `${Number(ac.alt_baro).toLocaleString()} FT` : 'ALT UNK';
+        ? `${Number(ac.alt_baro).toLocaleString()} ft` : 'alt unk';
       const speedStr = (ac.speed !== null && ac.speed !== undefined && !isNaN(ac.speed))
-        ? `${Math.round(ac.speed)} KT` : 'SPD UNK';
+        ? `${Math.round(ac.speed)} kt` : 'spd unk';
 
       alerts.push(`
         <div class="alert-item alert-danger">
@@ -249,10 +251,10 @@ function updateAlertBanner() {
               <line x1="12" y1="9" x2="12" y2="13"></line>
               <line x1="12" y1="17" x2="12.01" y2="17"></line>
             </svg>
-            <span class="alert-tag">Emergency Squawk ${sq}</span>
+            <span class="alert-tag">emergency squawk ${sq}</span>
             <span class="alert-text">${callsign} declaring ${emergencyLabel} (${altStr}, ${speedStr})</span>
           </div>
-          <button class="alert-action-btn" type="button" data-focus-hex="${ac.hex}">Track on Radar</button>
+          <button class="alert-action-btn" type="button" data-focus-hex="${ac.hex}">track on radar</button>
         </div>
       `);
     });
@@ -267,8 +269,12 @@ function updateAlertBanner() {
     container.querySelectorAll('button[data-focus-hex]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const hex = btn.getAttribute('data-focus-hex');
-        const radarTab = document.querySelector('.nav-tab[data-tab="tab-radar"]');
-        if (radarTab) radarTab.click();
+        if (window.switchAppTab) {
+          window.switchAppTab('tab-radar');
+        } else {
+          const radarTab = document.querySelector('.nav-tab[data-tab="tab-radar"]');
+          if (radarTab) radarTab.click();
+        }
         setTimeout(() => {
           selectTarget(hex);
           const target = aircraftMarkers[hex]?.data;
@@ -284,11 +290,11 @@ function updateAlertBanner() {
 
 // initialize leaflet map
 function initMap() {
-  // center map on station coordinates at zoom level 9
+  // center map on regional view at zoom level 9
   map = L.map('map', {
     zoomControl: true,
     attributionControl: false,
-  }).setView(STATION_COORDS, 9);
+  }).setView(DEFAULT_MAP_CENTER, 9);
 
   // add dark tile layer
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -414,10 +420,21 @@ async function fetchTelemetry() {
     if (Array.isArray(d.cpu_per_core)) {
       d.cpu_per_core.forEach((pct, i) => {
         const bar = document.getElementById(`core-bar-${i}`);
+        const rounded = Math.min(100, Math.max(0, Math.round(pct)));
         if (bar) {
-          bar.style.width = `${Math.min(100, Math.round(pct))}%`;
+          bar.style.width = `${rounded}%`;
+          bar.classList.remove('bar-green', 'bar-cyan', 'bar-amber', 'bar-danger');
+          if (rounded > 85) {
+            bar.classList.add('bar-danger');
+          } else if (rounded > 65) {
+            bar.classList.add('bar-amber');
+          } else if (rounded > 35) {
+            bar.classList.add('bar-cyan');
+          } else {
+            bar.classList.add('bar-green');
+          }
         }
-        setField(`core-val-${i}`, `${Math.round(pct)}%`);
+        setField(`core-val-${i}`, `${rounded}%`);
       });
     }
 
@@ -452,7 +469,20 @@ function updateThermalSparkline(temp) {
   const poly = document.getElementById('temp-sparkline-line');
   if (!poly) return;
 
-  setField('sparkline-current', `${temp.toFixed(1)}°C`);
+  const curEl = document.getElementById('sparkline-current');
+  if (curEl) {
+    curEl.textContent = `${temp.toFixed(1)}°C`;
+    curEl.classList.remove('temp-green', 'temp-amber', 'temp-danger');
+    if (temp >= 70) {
+      curEl.classList.add('temp-danger');
+    } else if (temp >= 55) {
+      curEl.classList.add('temp-amber');
+    } else {
+      curEl.classList.add('temp-green');
+    }
+  } else {
+    setField('sparkline-current', `${temp.toFixed(1)}°C`);
+  }
 
   // dimensions and temperature bounds
   const W = 300, H = 65, MIN_T = 30, MAX_T = 85;
@@ -554,9 +584,9 @@ async function fetchAircraft() {
         }).addTo(map);
 
         const polyline = L.polyline([[lat, lon]], {
-          color:     isSel ? '#ffb300' : '#00e5ff',
+          color:     isSel ? COLOR_PLANE_SELECTED : COLOR_PLANE_NORMAL,
           weight:    2.5,
-          opacity:   showTrails ? 0.45 : 0,
+          opacity:   showTrails ? 0.65 : 0,
           dashArray: '3, 4',
         }).addTo(map);
 
@@ -596,8 +626,8 @@ async function fetchAircraft() {
     });
 
     // update max range statistic on radar overlay
-    setField('hud-max-range',
-      maxDist > 0 ? `${maxDist.toFixed(1)} NM` : '-- NM');
+    const rangeDisplay = maxDist > 0 ? (maxDist.toFixed(1) + ' NM') : '-- NM';
+    setField('hud-max-range', rangeDisplay);
 
     // update aircraft transponder tables in tab 4 and tab 1 sidebar
     updateAircraftTable(contacts, status);
@@ -629,7 +659,7 @@ function updateReceiverBadge(status) {
   const statusClass = classMap[status] || 'disconnected';
 
   if (badge) {
-    badge.textContent = status;
+    badge.textContent = status.toLowerCase();
     badge.className   = `metric-val status-badge ${statusClass}`;
   }
 
@@ -654,8 +684,8 @@ function refreshMarkerIcons() {
 
     // update polyline trail colors and opacity
     entry.polyline.setStyle({
-      color:   isSel ? '#ffb300' : '#00e5ff',
-      opacity: showTrails ? (isSel ? 0.85 : 0.45) : 0,
+      color:   isSel ? COLOR_PLANE_SELECTED : COLOR_PLANE_NORMAL,
+      opacity: showTrails ? (isSel ? 0.90 : 0.65) : 0,
     });
   });
 }
@@ -781,12 +811,7 @@ const KNOWN_AIRFRAMES = {
 function identifyAircraftModel(ac, photoLink) {
   if (!ac && !photoLink) return '----';
 
-  // return cached model if already resolved
-  if (ac && ac.cachedModel) {
-    return ac.cachedModel;
-  }
-
-  // match photo url slug against known aircraft families
+  // match photo url slug against known aircraft families if photo link provided
   if (photoLink && typeof photoLink === 'string') {
     for (const [pattern, name] of MODEL_PATTERNS) {
       if (pattern.test(photoLink)) {
@@ -794,6 +819,11 @@ function identifyAircraftModel(ac, photoLink) {
         return name;
       }
     }
+  }
+
+  // return cached model if already resolved
+  if (ac && ac.cachedModel) {
+    return ac.cachedModel;
   }
 
   // check icao type code provided by receiver
@@ -806,6 +836,7 @@ function identifyAircraftModel(ac, photoLink) {
 
   const hex = ac && ac.hex ? String(ac.hex).toUpperCase() : null;
   const flight = ac && ac.flight ? String(ac.flight).trim().toUpperCase() : null;
+  const cleanFlight = flight ? flight.replace(/\s+/g, '') : null;
 
   // check known airframes by hex address
   if (hex && KNOWN_AIRFRAMES[hex]) {
@@ -815,6 +846,11 @@ function identifyAircraftModel(ac, photoLink) {
   }
 
   // check known airframes by exact callsign
+  if (cleanFlight && KNOWN_AIRFRAMES[cleanFlight]) {
+    const name = KNOWN_AIRFRAMES[cleanFlight];
+    if (ac) ac.cachedModel = name;
+    return name;
+  }
   if (flight && KNOWN_AIRFRAMES[flight]) {
     const name = KNOWN_AIRFRAMES[flight];
     if (ac) ac.cachedModel = name;
@@ -822,45 +858,46 @@ function identifyAircraftModel(ac, photoLink) {
   }
 
   // check airline fleet heuristics by callsign prefix
-  if (flight) {
+  const targetFlight = cleanFlight || flight;
+  if (targetFlight) {
     // southwest airlines flies exclusively boeing 737
-    if (flight.startsWith('SWA') || flight.startsWith('WN')) {
+    if (targetFlight.startsWith('SWA') || targetFlight.startsWith('WN')) {
       const name = 'Boeing 737';
       if (ac) ac.cachedModel = name;
       return name;
     }
     // frontier airlines flies exclusively airbus a320 family
-    if (flight.startsWith('FFT')) {
+    if (targetFlight.startsWith('FFT')) {
       const name = 'Airbus A320';
       if (ac) ac.cachedModel = name;
       return name;
     }
     // volaris flies airbus a320 family
-    if (flight.startsWith('VOI')) {
+    if (targetFlight.startsWith('VOI')) {
       const name = 'Airbus A320';
       if (ac) ac.cachedModel = name;
       return name;
     }
     // netjets citation fleet
-    if (flight.startsWith('EJA')) {
+    if (targetFlight.startsWith('EJA')) {
       const name = 'Cessna Citation';
       if (ac) ac.cachedModel = name;
       return name;
     }
     // flexjet challenger fleet
-    if (flight.startsWith('LXJ')) {
+    if (targetFlight.startsWith('LXJ')) {
       const name = 'Bombardier Challenger';
       if (ac) ac.cachedModel = name;
       return name;
     }
     // republic airways flies embraer e175
-    if (flight.startsWith('RPA') || flight.startsWith('YX')) {
+    if (targetFlight.startsWith('RPA') || targetFlight.startsWith('YX')) {
       const name = 'Embraer E175';
       if (ac) ac.cachedModel = name;
       return name;
     }
     // gojet flies crj550
-    if (flight.startsWith('GJS')) {
+    if (targetFlight.startsWith('GJS')) {
       const name = 'Bombardier CRJ';
       if (ac) ac.cachedModel = name;
       return name;
@@ -944,20 +981,20 @@ function updateSidebar(ac) {
   // format altitude in feet
   const altVal = (alt !== null && alt !== undefined && !isNaN(Number(alt)))
     ? Number(alt) : null;
-  const altText = altVal !== null ? `${altVal.toLocaleString()} FT` : '---- FT';
+  const altText = altVal !== null ? `${altVal.toLocaleString()} ft` : '---- ft';
   setField('target-alt', altText,
     (altVal !== null && altVal < ANOMALY.ALT_FLOOR) ? 'val-anomaly' : null);
 
   // format vertical climb/descent rate
   const vrateNum = Number(vrate) || 0;
   const vratePrefix = vrateNum > 0 ? `▲ +${vrateNum}` : (vrateNum < 0 ? `▼ ${vrateNum}` : '0');
-  setField('target-vrate', `${vratePrefix} FPM`,
+  setField('target-vrate', `${vratePrefix} fpm`,
     Math.abs(vrateNum) > ANOMALY.VRATE_EXTREME ? 'val-warn' : null);
 
   // format speed in knots
   const speedVal = (speed !== null && speed !== undefined && !isNaN(Number(speed)))
     ? Number(speed) : null;
-  setField('target-speed', speedVal !== null ? `${Math.round(speedVal)} KT` : '--- KT');
+  setField('target-speed', speedVal !== null ? `${Math.round(speedVal)} kt` : '--- kt');
 
   // format track heading in degrees
   const trackVal = (ac.track !== null && ac.track !== undefined && !isNaN(Number(ac.track)))
@@ -971,20 +1008,20 @@ function updateSidebar(ac) {
   // format selected mcp altitude
   const selAltVal = (ac.selected_alt !== null && ac.selected_alt !== undefined && !isNaN(Number(ac.selected_alt)))
     ? Number(ac.selected_alt) : null;
-  setField('target-sel-alt', selAltVal !== null ? `${selAltVal.toLocaleString()} FT` : '---- FT');
+  setField('target-sel-alt', selAltVal !== null ? `${selAltVal.toLocaleString()} ft` : '---- ft');
 
   // format distance from station in nautical miles
   const distVal = (ac.distance_nm !== null && ac.distance_nm !== undefined && !isNaN(Number(ac.distance_nm)))
     ? Number(ac.distance_nm) : null;
-  setField('target-dist', distVal !== null ? `${distVal.toFixed(1)} NM` : '--.- NM');
+  setField('target-dist', distVal !== null ? `${distVal.toFixed(1)} nm` : '--.- nm');
 
   // format signal strength in dbfs
   const rssiVal = (ac.rssi !== null && ac.rssi !== undefined && !isNaN(Number(ac.rssi)))
     ? Number(ac.rssi) : null;
-  setField('target-rssi', rssiVal !== null ? `${rssiVal.toFixed(1)} dBFS` : '--.- dBFS');
+  setField('target-rssi', rssiVal !== null ? `${rssiVal.toFixed(1)} dbfs` : '--.- dbfs');
 
   // format seconds since last seen
-  setField('target-seen', seenVal !== null ? `${seenVal.toFixed(1)} S` : '--.- S', seenClass);
+  setField('target-seen', seenVal !== null ? `${seenVal.toFixed(1)} s` : '--.- s', seenClass);
 
   // update flight profile graph
   updateFlightProfile(ac.hex, ac);
@@ -997,18 +1034,18 @@ function clearSidebar() {
 
   // reset field defaults
   const defaults = {
-    'target-callsign': 'NONE',
+    'target-callsign': 'none',
     'target-hex':      '------',
     'target-model':    '----',
-    'target-alt':      '---- FT',
-    'target-vrate':    '---- FPM',
-    'target-speed':    '--- KT',
+    'target-alt':      '---- ft',
+    'target-vrate':    '---- fpm',
+    'target-speed':    '--- kt',
     'target-track':    '---°',
     'target-squawk':   '----',
-    'target-sel-alt':  '---- FT',
-    'target-dist':     '--.- NM',
-    'target-rssi':     '--.- dBFS',
-    'target-seen':     '--.- S',
+    'target-sel-alt':  '---- ft',
+    'target-dist':     '--.- nm',
+    'target-rssi':     '--.- dbfs',
+    'target-seen':     '--.- s',
   };
 
   Object.entries(defaults).forEach(([id, text]) => {
@@ -1017,8 +1054,8 @@ function clearSidebar() {
 
   const summaryCallsign = document.getElementById('sheet-summary-callsign');
   const summaryMeta = document.getElementById('sheet-summary-meta');
-  if (summaryCallsign) summaryCallsign.textContent = 'AIRCRAFT';
-  if (summaryMeta) summaryMeta.textContent = 'SELECT AIRCRAFT';
+  if (summaryCallsign) summaryCallsign.textContent = 'aircraft';
+  if (summaryMeta) summaryMeta.textContent = 'select aircraft';
 
   clearFlightProfile();
 
@@ -1034,8 +1071,8 @@ function clearSidebar() {
         <svg class="flight-prompt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
         </svg>
-        <p class="flight-prompt-title">No aircraft selected</p>
-        <p class="flight-prompt-desc">Click any aircraft on the map to view live aircraft data and photos.</p>
+        <p class="flight-prompt-title">no aircraft selected</p>
+        <p class="flight-prompt-desc">click any aircraft on the map to view live aircraft data and photos.</p>
       </div>
     `;
   }
@@ -1050,8 +1087,8 @@ async function fetchAircraftPhoto(hex) {
   photoBox.innerHTML = `
     <div class="photo-placeholder scanning">
       <div class="radar-scan-spinner" aria-hidden="true"></div>
-      <span class="photo-status-title">Finding Aircraft Photo</span>
-      <span class="photo-status-sub">ICAO: ${hex.toUpperCase()}</span>
+      <span class="photo-status-title">finding aircraft photo</span>
+      <span class="photo-status-sub">icao: ${hex.toLowerCase()}</span>
     </div>
   `;
 
@@ -1064,9 +1101,11 @@ async function fetchAircraftPhoto(hex) {
     // render photo thumbnail and photographer credit if found
     if (data.photos && data.photos.length > 0) {
       const photo = data.photos[0];
+      const photoSrc = photo.thumbnail_large?.src || photo.thumbnail?.src || photo.src || '';
+      const credit = photo.photographer ? `© ${photo.photographer}` : '';
       photoBox.innerHTML = `
-        <img src="${photo.thumbnail_large.src}" alt="${hex}">
-        <span class="photo-credit">© ${photo.photographer}</span>
+        <img src="${photoSrc}" alt="${hex}">
+        ${credit ? `<span class="photo-credit">${credit}</span>` : ''}
       `;
 
       // identify model from planespotters photo url slug
@@ -1087,16 +1126,16 @@ async function fetchAircraftPhoto(hex) {
             <rect x="3" y="3" width="18" height="18" rx="2"/>
             <circle cx="8.5" cy="8.5" r="1.5"/>
           </svg>
-          <span class="photo-status-title">No Photo on File</span>
-          <span class="photo-status-sub">Live aircraft data active</span>
+          <span class="photo-status-title">no photo on file</span>
+          <span class="photo-status-sub">live aircraft data active</span>
         </div>
       `;
     }
   } catch {
     photoBox.innerHTML = `
       <div class="photo-placeholder offline">
-        <span class="photo-status-title">Photo Archive Offline</span>
-        <span class="photo-status-sub">Live aircraft data active</span>
+        <span class="photo-status-title">photo archive offline</span>
+        <span class="photo-status-sub">live aircraft data active</span>
       </div>
     `;
   }
@@ -1117,16 +1156,8 @@ function initFlightProfileChart() {
           data: [],
           borderColor: '#38bdf8',
           borderWidth: 1.75,
-          // create subtle vertical area fill gradient
-          backgroundColor: (context) => {
-            const chart = context.chart;
-            const { ctx: c, chartArea } = chart;
-            if (!chartArea) return 'rgba(56, 189, 248, 0.08)';
-            const gradient = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-            gradient.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
-            gradient.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
-            return gradient;
-          },
+          // subtle flat area fill without gradients
+          backgroundColor: 'rgba(56, 189, 248, 0.08)',
           fill: true,
           tension: 0.22,
           // highlight latest data point with a visible dot
@@ -1136,7 +1167,7 @@ function initFlightProfileChart() {
             return index === count - 1 ? 3 : 0;
           },
           pointBackgroundColor: '#38bdf8',
-          pointBorderColor: '#0e141f',
+          pointBorderColor: '#070b12',
           pointBorderWidth: 1.5,
         }]
       },
@@ -1155,7 +1186,7 @@ function initFlightProfileChart() {
           legend: { display: false },
           tooltip: {
             enabled: true,
-            backgroundColor: 'rgba(14, 20, 31, 0.95)',
+            backgroundColor: 'rgba(17, 26, 40, 0.95)',
             borderColor: 'rgba(255, 255, 255, 0.15)',
             borderWidth: 1,
             padding: 5,
@@ -1175,11 +1206,11 @@ function initFlightProfileChart() {
             display: true,
             position: 'right',
             grid: {
-              color: 'rgba(255, 255, 255, 0.05)',
+              color: 'rgba(255, 255, 255, 0.06)',
               drawBorder: false,
             },
             ticks: {
-              color: '#64748b',
+              color: '#94a3b8',
               font: { family: 'JetBrains Mono', size: 8.5 },
               maxTicksLimit: 2,
               callback: (val) => `${Math.round(val / 1000)}k`,
@@ -1238,11 +1269,11 @@ function updateFlightProfile(hex, ac) {
   const maxAlt = Math.max(...altitudes);
   const deltaAlt = altitudes[altitudes.length - 1] - altitudes[0];
 
-  if (minEl) minEl.textContent = `${minAlt.toLocaleString()} FT`;
-  if (maxEl) maxEl.textContent = `${maxAlt.toLocaleString()} FT`;
+  if (minEl) minEl.textContent = `${minAlt.toLocaleString()} ft`;
+  if (maxEl) maxEl.textContent = `${maxAlt.toLocaleString()} ft`;
   if (deltaEl) {
     const sign = deltaAlt > 0 ? '+' : '';
-    deltaEl.textContent = `${sign}${deltaAlt.toLocaleString()} FT`;
+    deltaEl.textContent = `${sign}${deltaAlt.toLocaleString()} ft`;
     deltaEl.style.color = deltaAlt > 100 ? 'var(--accent-info)' : (deltaAlt < -100 ? 'var(--accent-orange)' : 'var(--text-primary)');
   }
 
@@ -1252,13 +1283,13 @@ function updateFlightProfile(hex, ac) {
     badge.className = 'profile-trend-badge';
     if (vrate > 350) {
       badge.classList.add('badge-climb');
-      badge.textContent = `CLIMB +${vrate} FPM`;
+      badge.textContent = `climb +${vrate} fpm`;
     } else if (vrate < -350) {
       badge.classList.add('badge-descent');
-      badge.textContent = `DESCEND ${vrate} FPM`;
+      badge.textContent = `descend ${vrate} fpm`;
     } else {
       badge.classList.add('badge-level');
-      badge.textContent = 'LEVEL';
+      badge.textContent = 'level';
     }
   }
 
@@ -1285,12 +1316,12 @@ function clearFlightProfile() {
   if (emptyBox) emptyBox.classList.remove('hidden');
   if (badge) {
     badge.className = 'profile-trend-badge badge-level';
-    badge.textContent = 'STANDBY';
+    badge.textContent = 'standby';
   }
-  if (minEl) minEl.textContent = '-- FT';
-  if (maxEl) maxEl.textContent = '-- FT';
+  if (minEl) minEl.textContent = '-- ft';
+  if (maxEl) maxEl.textContent = '-- ft';
   if (deltaEl) {
-    deltaEl.textContent = '-- FT';
+    deltaEl.textContent = '-- ft';
     deltaEl.style.color = 'var(--text-primary)';
   }
 
@@ -1307,20 +1338,20 @@ async function fetchHistoryStats() {
   try {
     const res = await fetch('/api/history');
     if (!res.ok) {
-      handleHistoryError('STANDBY');
+      handleHistoryError('standby');
       return;
     }
     const data = await res.json();
     if (dbBadge) {
       dbBadge.className = 'target-badge online';
-      dbBadge.textContent = 'DATABASE ACTIVE';
+      dbBadge.textContent = 'database active';
     }
 
     // populate summary cards for today and all-time traffic
     setField('hist-total-today', String(data.total_today ?? 0));
     setField('hist-unique-today', String(data.unique_today ?? 0));
     setField('hist-peak-hour', data.peak_hour_str || '--');
-    setField('hist-max-alt', data.max_alt_today > 0 ? `${Number(data.max_alt_today).toLocaleString()} FT` : '-- FT');
+    setField('hist-max-alt', data.max_alt_today > 0 ? `${Number(data.max_alt_today).toLocaleString()} ft` : '-- ft');
     setField('hist-all-time', String(data.all_time_total ?? 0));
 
     // render 24-hour hourly traffic histogram bars
@@ -1330,7 +1361,8 @@ async function fetchHistoryStats() {
       barsContainer.innerHTML = data.hourly_distribution.map((count, hr) => {
         const pct = count > 0 ? Math.max(8, Math.round((count / maxCount) * 100)) : 3;
         const hrStr = `${String(hr).padStart(2, '0')}:00`;
-        const activeClass = count > 0 ? 'has-traffic' : 'is-empty';
+        const isPeak = (count === maxCount && count > 0);
+        const activeClass = isPeak ? 'has-traffic is-peak' : (count > 0 ? 'has-traffic' : 'is-empty');
         return `
           <div class="hist-bar-col ${activeClass}" role="img" aria-label="${hrStr}: ${count} flights">
             <div class="hist-bar-fill" style="height: ${pct}%;"></div>
@@ -1344,7 +1376,7 @@ async function fetchHistoryStats() {
     const tbody = document.getElementById('hist-recent-tbody');
     if (tbody && Array.isArray(data.recent_flights)) {
       if (data.recent_flights.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="empty-table-msg">No flights recorded yet today</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-table-msg">no flights recorded yet today</td></tr>`;
       } else {
         tbody.innerHTML = data.recent_flights.map(fl => {
           const altStr = fl.max_altitude > 0 ? `${Number(fl.max_altitude).toLocaleString()} FT` : '---- FT';
@@ -1368,7 +1400,7 @@ async function fetchHistoryStats() {
     }
   } catch (err) {
     console.warn('History stats fetch error:', err);
-    handleHistoryError('OFFLINE');
+    handleHistoryError('offline');
   }
 }
 
@@ -1377,17 +1409,17 @@ function handleHistoryError(status) {
   const dbBadge = document.getElementById('hist-db-badge');
   if (dbBadge) {
     dbBadge.className = 'target-badge standby';
-    dbBadge.textContent = `DATABASE ${status}`;
+    dbBadge.textContent = `database ${status.toLowerCase()}`;
   }
   setField('hist-total-today', '0');
   setField('hist-unique-today', '0');
   setField('hist-peak-hour', '--');
-  setField('hist-max-alt', '-- FT');
+  setField('hist-max-alt', '-- ft');
   setField('hist-all-time', '--');
 
   const tbody = document.getElementById('hist-recent-tbody');
   if (tbody && tbody.querySelector('.skeleton-row')) {
-    tbody.innerHTML = `<tr><td colspan="7" class="empty-table-msg">Database connecting / in standby</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="empty-table-msg">database connecting / in standby</td></tr>`;
   }
 }
 
@@ -1482,10 +1514,10 @@ function updateAircraftTable(aircraftList, status) {
     if (tbody) {
       tbody.innerHTML =
         `<tr><td colspan="10" class="empty-table-msg">` +
-        `NO ACTIVE TRANSPONDER CONTACTS (${status})</td></tr>`;
+        `no active transponder contacts (${status.toLowerCase()})</td></tr>`;
     }
     if (sidebarTbody) {
-      sidebarTbody.innerHTML = `<tr><td colspan="4" class="empty-table-msg">No aircraft in range</td></tr>`;
+      sidebarTbody.innerHTML = `<tr><td colspan="4" class="empty-table-msg">no aircraft in range</td></tr>`;
     }
     return;
   }
@@ -1630,8 +1662,8 @@ function setFollowMode(enable) {
   followBtn.classList.toggle('active', isFollowing);
   const fullLabel = followBtn.querySelector('.btn-label-full');
   const shortLabel = followBtn.querySelector('.btn-label-short');
-  if (fullLabel) fullLabel.textContent = isFollowing ? 'FOLLOWING' : 'FOLLOW';
-  if (shortLabel) shortLabel.textContent = isFollowing ? 'LOCK' : 'FOLLOW';
+  if (fullLabel) fullLabel.textContent = isFollowing ? 'following' : 'follow';
+  if (shortLabel) shortLabel.textContent = isFollowing ? 'lock' : 'follow';
 }
 
 function toggleFollowMode() {
@@ -1659,7 +1691,7 @@ function toggleFollowMode() {
     const target = aircraftMarkers[selectedHex].data;
     if (typeof target.lat === 'number' && typeof target.lon === 'number') {
       setFollowMode(true);
-      // zoom to comfortable tactical tracking level
+      // zoom to tracking level
       map?.setView([target.lat, target.lon], FOLLOW_ZOOM_LEVEL, { animate: false });
     }
   } else {
@@ -1668,10 +1700,10 @@ function toggleFollowMode() {
     if (followBtn) {
       const fullLabel = followBtn.querySelector('.btn-label-full');
       const shortLabel = followBtn.querySelector('.btn-label-short');
-      const origFull = fullLabel ? fullLabel.textContent : 'FOLLOW';
-      const origShort = shortLabel ? shortLabel.textContent : 'FOLLOW';
-      if (fullLabel) fullLabel.textContent = 'NO CONTACT';
-      if (shortLabel) shortLabel.textContent = 'NONE';
+      const origFull = fullLabel ? fullLabel.textContent : 'follow';
+      const origShort = shortLabel ? shortLabel.textContent : 'follow';
+      if (fullLabel) fullLabel.textContent = 'no contact';
+      if (shortLabel) shortLabel.textContent = 'none';
       setTimeout(() => {
         if (!isFollowing) {
           if (fullLabel) fullLabel.textContent = origFull;
@@ -1700,7 +1732,7 @@ function initRadarControls() {
     e.stopPropagation();
     if (typeof L !== 'undefined' && L.DomEvent) L.DomEvent.stopPropagation(e);
     showTrails = !showTrails;
-    trailsBtn.textContent = `TRAILS: ${showTrails ? 'ON' : 'OFF'}`;
+    trailsBtn.textContent = `trails: ${showTrails ? 'on' : 'off'}`;
     trailsBtn.classList.toggle('active', showTrails);
     refreshMarkerIcons();
   });
@@ -1712,12 +1744,12 @@ function initRadarControls() {
     toggleFollowMode();
   });
 
-  // recenter map to station coordinates
+  // recenter map to regional view
   centerBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     if (typeof L !== 'undefined' && L.DomEvent) L.DomEvent.stopPropagation(e);
     setFollowMode(false);
-    map?.setView(STATION_COORDS, 9);
+    map?.setView(DEFAULT_MAP_CENTER, 9);
   });
 
   // keyboard navigation (wasd, arrows, +, -, h, f, t, esc)
@@ -1775,10 +1807,10 @@ function initRadarControls() {
         map.zoomOut();
         break;
       case 'h':
-        // return home to station coordinates
+        // return to regional map view
         e.preventDefault();
         setFollowMode(false);
-        map.setView(STATION_COORDS, 9);
+        map.setView(DEFAULT_MAP_CENTER, 9);
         break;
       case 'f':
         // toggle target follow mode
@@ -1803,32 +1835,56 @@ function initRadarControls() {
 
 // tab navigation switcher
 function initTabNavigation() {
-  const tabs  = document.querySelectorAll('.nav-tab');
+  const tabs = document.querySelectorAll('.nav-tab');
   const panes = document.querySelectorAll('.tab-pane');
+  const brandSubpage = document.getElementById('brand-subpage');
+  const siteBrandHome = document.getElementById('site-brand-home');
+
+  window.switchAppTab = function(targetId) {
+    const targetTab = document.querySelector(`.nav-tab[data-tab="${targetId}"]`);
+    const targetPane = document.getElementById(targetId);
+    if (!targetPane) return;
+
+    tabs.forEach((t) => t.classList.toggle('active', t === targetTab));
+    panes.forEach((p) => p.classList.toggle('active', p === targetPane));
+
+    if (brandSubpage && targetTab) {
+      const subpage = targetTab.getAttribute('data-subpage') || targetTab.textContent.trim().toLowerCase();
+      brandSubpage.textContent = subpage;
+    }
+
+    if (targetId === 'tab-radar' && map) {
+      map.invalidateSize();
+      setTimeout(function() { if (map) map.invalidateSize(); }, 60);
+    } else if (targetId === 'tab-telemetry') {
+      fetchHistoryStats();
+    }
+  };
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const targetId   = tab.getAttribute('data-tab');
-      const targetPane = document.getElementById(targetId);
+      const targetId = tab.getAttribute('data-tab');
+      window.switchAppTab(targetId);
+    });
+  });
 
-      if (targetPane && targetPane.classList.contains('active')) return;
+  // brand home click returns to overview
+  siteBrandHome?.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.switchAppTab('tab-overview');
+  });
 
-      // deactivate previous tab and pane
-      tabs.forEach((t)  => t.classList.remove('active'));
-      panes.forEach((p) => p.classList.remove('active'));
-
-      // activate selected tab and pane
-      tab.classList.add('active');
-
-      if (targetPane) {
-        targetPane.classList.add('active');
-      }
-
-      // recalculate leaflet viewport immediately
-      if (targetId === 'tab-radar' && map) {
-        map.invalidateSize();
-      } else if (targetId === 'tab-telemetry') {
-        fetchHistoryStats();
+  // support data-jump attributes for smooth portal navigation
+  document.querySelectorAll('[data-jump]').forEach((el) => {
+    const jumpTo = el.getAttribute('data-jump');
+    if (!jumpTo) return;
+    el.addEventListener('click', () => {
+      window.switchAppTab(jumpTo);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        window.switchAppTab(jumpTo);
       }
     });
   });
@@ -1882,6 +1938,27 @@ function initCollapsibles() {
   }
 }
 
+
+// header utc clock
+function initHeaderClock() {
+  const clockEl = document.getElementById('header-utc-clock');
+  if (!clockEl) return;
+  const update = () => {
+    const d = new Date();
+    clockEl.textContent = d.toISOString().slice(11, 19) + ' utc';
+  };
+  update();
+  setInterval(update, 1000);
+}
+
+// overview actions
+function initOverviewActions() {
+  const projectRadarBtn = document.getElementById('btn-project-radar');
+  projectRadarBtn?.addEventListener('click', () => {
+    if (window.switchAppTab) window.switchAppTab('tab-radar');
+  });
+}
+
 // application bootstrap
 document.addEventListener('DOMContentLoaded', () => {
   // initialize components
@@ -1892,6 +1969,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initCollapsibles();
   initMobileBottomSheet();
   initFlightProfileChart();
+  initHeaderClock();
+  initOverviewActions();
 
   // initial polling passes
   fetchTelemetry();
