@@ -426,22 +426,22 @@
 
 .alert-item.alert-danger {
   background-color: var(--accent-danger-subtle);
-  border: 1px solid rgba(220, 38, 38, 0.25);
-  color: #991b1b;
+  border: 1px solid rgba(239, 68, 68, 0.38);
+  color: #fecaca;
 }
 
 .alert-item.alert-danger .alert-tag {
-  color: #dc2626;
+  color: #f87171;
 }
 
 .alert-item.alert-warn {
   background-color: var(--accent-warning-subtle);
-  border: 1px solid rgba(217, 119, 6, 0.25);
-  color: #92400e;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #fde68a;
 }
 
 .alert-item.alert-warn .alert-tag {
-  color: #d97706;
+  color: #fbbf24;
 }
 
 .alert-action-btn {
@@ -450,7 +450,7 @@
   font-family: var(--font-sans);
   font-weight: 600;
   border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.08);
   border: 1px solid currentColor;
   color: inherit;
   cursor: pointer;
@@ -459,7 +459,7 @@
 }
 
 .alert-action-btn:hover {
-  background: rgba(0, 0, 0, 0.10);
+  background: rgba(255, 255, 255, 0.16);
 }
 
 /* responsive */

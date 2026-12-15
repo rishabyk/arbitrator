@@ -159,13 +159,11 @@ body {
 
 .tab-pane.dossier-container.active,
 .tab-pane.resume-container.active,
-.tab-pane.overview-container.active,
 .tab-pane.portfolio-container.active {
   display: block !important;
   z-index: 2;
 }
 
-.tab-pane.specs-container.active,
 .tab-pane.telemetry-container.active {
   display: flex !important;
   flex-direction: column;

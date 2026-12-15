@@ -22,7 +22,6 @@
   box-sizing: border-box;
 }
 
-.specs-container,
 .telemetry-container {
   display: flex !important;
   flex-direction: column;
@@ -35,7 +34,6 @@
   padding: 0;
 }
 
-.specs-dashboard,
 .telemetry-dashboard {
   width: 100%;
   max-width: 1200px;
@@ -62,8 +60,7 @@
 
 .dossier-wrapper,
 .resume-wrapper,
-.portfolio-wrapper,
-.specs-wrapper {
+.portfolio-wrapper {
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
@@ -1320,9 +1317,8 @@
     display: none;
   }
 
-  /* portfolio, specs, telemetry containers on mobile */
+  /* portfolio & telemetry containers on mobile */
   .portfolio-container,
-  .specs-container,
   .telemetry-container {
     padding: 0 0 calc(var(--space-6) + env(safe-area-inset-bottom, 24px)) 0;
     overflow-x: hidden !important;
@@ -1331,7 +1327,6 @@
   }
 
   .portfolio-dashboard,
-  .specs-dashboard,
   .telemetry-dashboard {
     gap: var(--space-3);
     padding: var(--space-3);
@@ -1759,7 +1754,6 @@ body.is-mobile .sidebar-header {
 }
 
 body.is-mobile .portfolio-container,
-body.is-mobile .specs-container,
 body.is-mobile .telemetry-container {
   padding: 0 0 calc(var(--space-6) + env(safe-area-inset-bottom, 24px)) 0;
   overflow-x: hidden !important;
@@ -1768,7 +1762,6 @@ body.is-mobile .telemetry-container {
 }
 
 body.is-mobile .portfolio-dashboard,
-body.is-mobile .specs-dashboard,
 body.is-mobile .telemetry-dashboard {
   gap: var(--space-3);
   padding: var(--space-3);
