@@ -1247,7 +1247,7 @@
 
   /* dock radar overlay bar above bottom sheet */
   .radar-overlay-bar {
-    bottom: calc(52px + max(76px, calc(52px + env(safe-area-inset-bottom, 24px))) + var(--space-2));
+    bottom: calc(48px + env(safe-area-inset-bottom, 0px) + var(--space-2));
     left: var(--space-3);
     right: var(--space-3);
     z-index: 1200;
@@ -1287,11 +1287,11 @@
     border-left: none;
     border-top: 1px solid var(--border-default);
     border-radius: 16px 16px 0 0;
-    background-color: rgba(240, 246, 255, 0.98);
+    background-color: rgba(17, 26, 40, 0.96);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 -8px 32px rgba(11, 31, 58, 0.15);
-    padding: 0 var(--space-4) max(76px, calc(52px + env(safe-area-inset-bottom, 24px))) var(--space-4);
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.65);
+    padding: 0 var(--space-4) max(16px, env(safe-area-inset-bottom, 16px)) var(--space-4);
     display: flex;
     flex-direction: column;
     overscroll-behavior-y: contain;
@@ -1300,8 +1300,9 @@
   }
 
   .sidebar.sheet-collapsed {
-    max-height: calc(52px + max(76px, calc(52px + env(safe-area-inset-bottom, 24px))));
-    height: calc(52px + max(76px, calc(52px + env(safe-area-inset-bottom, 24px))));
+    max-height: calc(48px + env(safe-area-inset-bottom, 0px));
+    height: calc(48px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     overflow: hidden;
   }
 
@@ -1313,6 +1314,10 @@
 
   .sheet-handle-bar {
     display: flex;
+  }
+
+  .sidebar-header {
+    display: none;
   }
 
   /* portfolio, specs, telemetry containers on mobile */
@@ -1636,8 +1641,35 @@ body.is-mobile .hud-brand {
   flex-wrap: nowrap;
 }
 
+body.is-mobile #tab-radar .node-telemetry-ribbon {
+  display: none;
+}
+
+body.is-mobile .node-hw-tag {
+  display: none;
+}
+
 body.is-mobile .hud-metrics {
   display: none !important;
+}
+
+body.is-mobile .header-receiver-pane {
+  min-width: 0;
+  padding: 3px 8px;
+}
+
+body.is-mobile .header-receiver-pane .metric-label {
+  font-size: 8.5px;
+}
+
+body.is-mobile .header-receiver-pane .metric-val,
+body.is-mobile .header-receiver-pane .status-badge {
+  font-size: 10.5px;
+  min-height: 14px;
+}
+
+body.is-mobile .status-legend-popover {
+  width: min(300px, calc(100vw - 24px));
 }
 
 body.is-mobile .hud-nav {
@@ -1672,7 +1704,7 @@ body.is-mobile .map-viewport {
 }
 
 body.is-mobile .radar-overlay-bar {
-  bottom: calc(52px + max(76px, calc(52px + env(safe-area-inset-bottom, 24px))) + var(--space-2));
+  bottom: calc(48px + env(safe-area-inset-bottom, 0px) + var(--space-2));
   left: var(--space-3);
   right: var(--space-3);
   z-index: 1200;
@@ -1693,11 +1725,11 @@ body.is-mobile .sidebar {
   border-left: none;
   border-top: 1px solid var(--border-default);
   border-radius: 16px 16px 0 0;
-  background-color: rgba(240, 246, 255, 0.98);
+  background-color: rgba(17, 26, 40, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 -8px 32px rgba(11, 31, 58, 0.15);
-  padding: 0 var(--space-4) max(76px, calc(52px + env(safe-area-inset-bottom, 24px))) var(--space-4);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.65);
+  padding: 0 var(--space-4) max(16px, env(safe-area-inset-bottom, 16px)) var(--space-4);
   display: flex;
   flex-direction: column;
   overscroll-behavior-y: contain;
@@ -1706,8 +1738,9 @@ body.is-mobile .sidebar {
 }
 
 body.is-mobile .sidebar.sheet-collapsed {
-  max-height: calc(52px + max(76px, calc(52px + env(safe-area-inset-bottom, 24px))));
-  height: calc(52px + max(76px, calc(52px + env(safe-area-inset-bottom, 24px))));
+  max-height: calc(48px + env(safe-area-inset-bottom, 0px));
+  height: calc(48px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   overflow: hidden;
 }
 
@@ -1719,6 +1752,10 @@ body.is-mobile .sidebar:not(.sheet-collapsed) {
 
 body.is-mobile .sheet-handle-bar {
   display: flex;
+}
+
+body.is-mobile .sidebar-header {
+  display: none;
 }
 
 body.is-mobile .portfolio-container,

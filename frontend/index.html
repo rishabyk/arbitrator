@@ -33,7 +33,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
   <!-- custom styling -->
-  <link rel="stylesheet" href="style.css?v=20261103_rev3">
+  <link rel="stylesheet" href="style.css?v=20261214">
 </head>
 <body>
   <div class="app-shell">
@@ -41,121 +41,22 @@
     <!-- site header: author brand & global navigation -->
   <header class="site-header">
     <div class="site-header-left">
-      <a href="#overview" class="site-brand" id="site-brand-home" title="rishabyk // overview">
+      <a href="#radar" class="site-brand" id="site-brand-home" title="rishabyk // radar">
         <span class="brand-root">rishabyk</span>
         <span class="brand-sep">//</span>
-        <span class="brand-subpage" id="brand-subpage">overview</span>
+        <span class="brand-subpage" id="brand-subpage">radar</span>
       </a>
     </div>
 
     <!-- primary site navigation -->
     <nav class="site-nav" aria-label="primary navigation">
-      <button class="nav-tab active" data-tab="tab-overview" data-subpage="overview" type="button">overview</button>
-      <button class="nav-tab" data-tab="tab-radar" data-subpage="arbitrator" type="button">arbitrator</button>
+      <button class="nav-tab active" data-tab="tab-radar" data-subpage="radar" type="button">radar</button>
       <button class="nav-tab" data-tab="tab-portfolio" data-subpage="portfolio" type="button">portfolio</button>
-      <button class="nav-tab" data-tab="tab-specs" data-subpage="specs" type="button">specs</button>
       <button class="nav-tab" data-tab="tab-telemetry" data-subpage="telemetry" type="button">telemetry</button>
     </nav>
 
     <div class="site-header-right">
-      <span class="header-clock" id="header-utc-clock">--:--:-- utc</span>
-    </div>
-  </header>
-
-  <!-- global status & emergency alerts -->
-  <div class="hud-alert-banner" id="hud-alert-banner" style="display: none;" role="alert" aria-live="assertive">
-    <div class="hud-alert-content" id="hud-alert-content"></div>
-  </div>
-
-  <!-- content container -->
-  <main class="hud-content">
-
-    <!-- tab 0: overview -->
-    <div id="tab-overview" class="tab-pane active overview-container">
-      <div class="overview-content">
-
-        <!-- author introduction header -->
-        <header class="overview-header">
-          <h1 class="overview-title">rishab yekaldevi</h1>
-          <p class="overview-sub">aerospace engineering · san josé state university</p>
-        </header>
-
-        <!-- section: who i am -->
-        <section class="overview-section" aria-label="who i am">
-          <h2 class="overview-section-title">// who i am</h2>
-          <p class="overview-prose">
-            undergraduate aerospace engineering student at san josé state university with a foundation in mathematics, fluid mechanics, and autonomous robotics. passionate about flight dynamics, supersonic aerodynamics, and hands-on systems engineering.
-          </p>
-        </section>
-
-        <!-- section: what i do -->
-        <section class="overview-section" aria-label="what i do">
-          <h2 class="overview-section-title">// what i do</h2>
-          <p class="overview-prose">
-            aerodynamic surface and trajectory modeling for sounding rockets targeting the kármán line, cfd design and manufacturing of formula sae electric downforce packages, and embedded flight computer architecture for autonomous robotics and telemetry stations.
-          </p>
-        </section>
-
-        <!-- section: what this website is -->
-        <section class="overview-section" aria-label="what this website is">
-          <h2 class="overview-section-title">// what this website is</h2>
-          <p class="overview-prose">
-            a dual-purpose engineering platform combining a live edge telemetry station with a personal engineering dossier. the radar tab visualizes real-time civilian airspace data decoded locally by arbitrator (a dedicated 1090 mhz ads-b receiver on a raspberry pi 5), while the portfolio documents my technical projects, collegiate research, and hardware builds.
-          </p>
-          <div class="overview-nav-links">
-            <a class="overview-link" data-jump="tab-radar" href="#radar">open radar tracking →</a>
-            <a class="overview-link" data-jump="tab-portfolio" href="#portfolio">view portfolio →</a>
-            <a class="overview-link" data-jump="tab-specs" href="#specs">view station specs →</a>
-          </div>
-        </section>
-
-        <!-- contact links footer -->
-        <footer class="overview-contacts">
-          <a href="mailto:rishab.yekaldevi@sjsu.edu" class="contact-link">email</a>
-          <span class="contact-sep" aria-hidden="true">·</span>
-          <a href="https://linkedin.com/in/rishabyk" target="_blank" rel="noopener noreferrer" class="contact-link">linkedin</a>
-          <span class="contact-sep" aria-hidden="true">·</span>
-          <a href="https://github.com/rishabyk" target="_blank" rel="noopener noreferrer" class="contact-link">github</a>
-          <span class="contact-sep" aria-hidden="true">·</span>
-          <a href="resume.pdf" download="Rishab_Yekaldevi_Resume.pdf" class="contact-link">resume (pdf)</a>
-        </footer>
-
-      </div>
-    </div>
-
-    <!-- tab 1: radar -->
-    <div id="tab-radar" class="tab-pane hud-main">
-      <!-- arbitrator node hardware vitals ribbon (exclusive to arbitrator tracking station) -->
-      <div class="node-telemetry-ribbon" aria-label="arbitrator station hardware vitals">
-        <div class="node-brand">
-          <span class="node-id-tag">node arbitrator</span>
-          <span class="node-hw-tag">raspberry pi 5 · 1090 mhz mode-s</span>
-          <div class="stream-heartbeat" title="live telemetry stream status (1 hz)">
-            <span class="heartbeat-dot" id="stream-heartbeat-dot" aria-hidden="true"></span>
-            <span class="heartbeat-label">heartbeat 1hz</span>
-          </div>
-        </div>
-
-        <div class="hud-metrics">
-      <div class="metric-card">
-        <span class="metric-label">cpu temp</span>
-        <span class="metric-val" id="cpu-temp"><span class="skeleton-bar" style="width: 46px;"></span></span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-label">cpu load</span>
-        <span class="metric-val" id="cpu-usage"><span class="skeleton-bar" style="width: 38px;"></span></span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-label">ram</span>
-        <span class="metric-val" id="ram-usage"><span class="skeleton-bar" style="width: 38px;"></span></span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-label">uptime</span>
-        <span class="metric-val" id="node-uptime"><span class="skeleton-bar" style="width: 42px;"></span></span>
-      </div>
-      
-      <!-- receiver status metric -->
-      <div class="metric-card receiver-metric">
+      <div class="receiver-metric header-receiver-pane">
         <div class="metric-label-row">
           <span class="metric-label">receiver</span>
           <span class="help-trigger" tabindex="0" role="button" aria-label="receiver status information">
@@ -196,6 +97,43 @@
           </span>
         </div>
       </div>
+      <span class="header-clock" id="header-utc-clock">--:--:-- utc</span>
+    </div>
+  </header>
+
+  <!-- global status & emergency alerts -->
+  <div class="hud-alert-banner" id="hud-alert-banner" style="display: none;" role="alert" aria-live="assertive">
+    <div class="hud-alert-content" id="hud-alert-content"></div>
+  </div>
+
+  <!-- content container -->
+  <main class="hud-content">
+
+    <!-- tab 1: radar -->
+    <div id="tab-radar" class="tab-pane active hud-main">
+      <!-- arbitrator node hardware vitals ribbon (exclusive to arbitrator tracking station) -->
+      <div class="node-telemetry-ribbon" aria-label="arbitrator station hardware vitals">
+        <div class="node-brand">
+          <span class="node-hw-tag">raspberry pi 5 · 1090 mhz mode-s</span>
+        </div>
+
+        <div class="hud-metrics">
+      <div class="metric-card">
+        <span class="metric-label">cpu temp</span>
+        <span class="metric-val" id="cpu-temp"><span class="skeleton-bar" style="width: 46px;"></span></span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">cpu load</span>
+        <span class="metric-val" id="cpu-usage"><span class="skeleton-bar" style="width: 38px;"></span></span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">ram</span>
+        <span class="metric-val" id="ram-usage"><span class="skeleton-bar" style="width: 38px;"></span></span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">uptime</span>
+        <span class="metric-val" id="node-uptime"><span class="skeleton-bar" style="width: 42px;"></span></span>
+      </div>
     </div>
       </div>
 
@@ -226,6 +164,25 @@
             </div>
           </div>
         </div>
+
+        <!-- receiver disconnected radar overlay -->
+        <div class="radar-disconnect-overlay" id="radar-disconnect-overlay" role="alert" aria-live="polite" aria-hidden="true" hidden>
+          <svg class="radar-disconnect-slash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line class="slash-casing" x1="0" y1="100" x2="100" y2="0" vector-effect="non-scaling-stroke"></line>
+            <line class="slash-stroke" x1="0" y1="100" x2="100" y2="0" vector-effect="non-scaling-stroke"></line>
+          </svg>
+          <div class="radar-disconnect-pane">
+            <div class="disconnect-pane-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 12a2 2 0 1 0 2 2"></path>
+                <path d="M8.5 8.5a5 5 0 0 1 7 7"></path>
+                <path d="M5.6 5.6a9 9 0 0 1 12.8 12.8"></path>
+                <line x1="2" y1="2" x2="22" y2="22"></line>
+              </svg>
+            </div>
+            <span class="disconnect-pane-label">receiver disconnected</span>
+          </div>
+        </div>
       </section>
 
       <!-- sidebar -->
@@ -233,8 +190,8 @@
         <!-- mobile slide-up sheet handle bar (visible <= 900px) -->
         <div class="sheet-handle-bar" id="sheet-handle-bar" role="button" tabindex="0" aria-label="toggle aircraft inspector sheet" aria-expanded="false">
           <div class="sheet-handle-info">
-            <span class="sheet-handle-title" id="sheet-summary-callsign">aircraft</span>
-            <span class="sheet-handle-meta" id="sheet-summary-meta">select aircraft</span>
+            <span class="sheet-handle-title" id="sheet-summary-callsign">selected aircraft</span>
+            <span class="sheet-handle-meta" id="sheet-summary-meta" hidden></span>
           </div>
           <button class="sheet-toggle-btn" id="sheet-toggle-btn" type="button" aria-label="toggle inspector sheet height">
             <span class="sheet-toggle-text" id="sheet-toggle-text">expand</span>
@@ -622,136 +579,13 @@
       </div>
     </div>
 
-    <!-- tab 3: specs -->
-    <div id="tab-specs" class="tab-pane specs-container">
-      <!-- specs ribbon -->
-      <div class="node-telemetry-ribbon" aria-label="arbitrator station specifications">
-        <div class="node-brand">
-          <span class="node-id-tag">station specs</span>
-          <span class="node-hw-tag">rtl-sdr v4 · 1090 mhz ads-b architecture</span>
-          <div class="stream-heartbeat" title="live pipeline operational">
-            <span class="heartbeat-dot" aria-hidden="true"></span>
-            <span class="heartbeat-label">pipeline active</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="specs-dashboard">
-
-        <!-- architecture pipeline -->
-        <div class="telem-panel">
-          <div class="telem-panel-header">
-            <span class="telem-panel-title">// signal &amp; data pipeline</span>
-          </div>
-          <div class="pipeline-flow">
-            <div class="pipeline-step">
-              <span class="step-num">stage 01</span>
-              <span class="step-title">antenna</span>
-              <span class="step-desc">omni-directional antenna captures raw rf pulses from civilian transponders at 1090 mhz.</span>
-            </div>
-            <span class="pipeline-arrow" aria-hidden="true">→</span>
-            <div class="pipeline-step">
-              <span class="step-num">stage 02</span>
-              <span class="step-title">usb tuner</span>
-              <span class="step-desc">rtl-sdr v4 direct sampling tuner digitizes radio waves at 2.4 million raw samples per second.</span>
-            </div>
-            <span class="pipeline-arrow" aria-hidden="true">→</span>
-            <div class="pipeline-step">
-              <span class="step-num">stage 03</span>
-              <span class="step-title">decoder</span>
-              <span class="step-desc">readsb demodulates 112-bit mode-s messages, validates parity, and computes true state vectors.</span>
-            </div>
-            <span class="pipeline-arrow" aria-hidden="true">→</span>
-            <div class="pipeline-step">
-              <span class="step-num">stage 04</span>
-              <span class="step-title">web server</span>
-              <span class="step-desc">fastapi streams aircraft positions, sqlite logs, and hardware telemetry to the dashboard at 1 hz.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- hardware specs -->
-        <div class="specs-grid">
-          <div class="telem-panel">
-            <div class="telem-panel-header">
-              <span class="telem-panel-title">// computer hardware</span>
-            </div>
-            <ul class="spec-list">
-              <li><span class="spec-key">computer model</span><span class="spec-val">raspberry pi 5 · 8 gb</span></li>
-              <li><span class="spec-key">processor</span><span class="spec-val">arm cortex-a76 quad-core</span></li>
-              <li><span class="spec-key">clock speed</span><span class="spec-val">1.5 – 2.4 ghz dynamic</span></li>
-              <li><span class="spec-key">cooling</span><span class="spec-val">active pwm fan · aluminum heatsink</span></li>
-              <li><span class="spec-key">storage</span><span class="spec-val">nvme m.2 solid state</span></li>
-              <li><span class="spec-key">operating system</span><span class="spec-val">debian 12 linux (64-bit)</span></li>
-              <li><span class="spec-key">linux kernel</span><span class="spec-val">6.6.x smp</span></li>
-            </ul>
-          </div>
-
-          <div class="telem-panel">
-            <div class="telem-panel-header">
-              <span class="telem-panel-title">// radio &amp; receiver</span>
-            </div>
-            <ul class="spec-list">
-              <li><span class="spec-key">tuner chipset</span><span class="spec-val">rafael micro r828d + rtl2832u</span></li>
-              <li><span class="spec-key">frequency</span><span class="spec-val">1090 mhz mode-s</span></li>
-              <li><span class="spec-key">sample rate</span><span class="spec-val">2.4 msps quadrature</span></li>
-              <li><span class="spec-key">clock accuracy</span><span class="spec-val">0.5 ppm tcxo</span></li>
-              <li><span class="spec-key">antenna filter</span><span class="spec-val">bandpass cavity + lna</span></li>
-              <li><span class="spec-key">decoder service</span><span class="spec-val">readsb mode-s daemon</span></li>
-              <li><span class="spec-key">supported protocols</span><span class="spec-val">ads-b · mode-s · tis-b</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- web platform & dashboard specs -->
-        <div class="specs-grid">
-          <div class="telem-panel">
-            <div class="telem-panel-header">
-              <span class="telem-panel-title">// software &amp; platform</span>
-            </div>
-            <ul class="spec-list">
-              <li><span class="spec-key">frontend architecture</span><span class="spec-val">vanilla es6+ (zero-framework)</span></li>
-              <li><span class="spec-key">map engine</span><span class="spec-val">leaflet.js · dark carto tiles</span></li>
-              <li><span class="spec-key">profile graph engine</span><span class="spec-val">chart.js 4.4</span></li>
-              <li><span class="spec-key">backend server</span><span class="spec-val">fastapi · python 3.13 · uvicorn</span></li>
-              <li><span class="spec-key">historical database</span><span class="spec-val">sqlite 3 (wal mode)</span></li>
-              <li><span class="spec-key">photo archive api</span><span class="spec-val">planespotters.net rest api</span></li>
-              <li><span class="spec-key">telemetry cadence</span><span class="spec-val">1.0 hz live · 8s analytics</span></li>
-              <li><span class="spec-key">design system</span><span class="spec-val">4pt / 8pt scale · tabular mono</span></li>
-            </ul>
-          </div>
-
-          <div class="telem-panel">
-            <div class="telem-panel-header">
-              <span class="telem-panel-title">// dashboard features</span>
-            </div>
-            <ul class="spec-list">
-              <li><span class="spec-key">live radar tracking</span><span class="spec-val">true heading &amp; trail vectors</span></li>
-              <li><span class="spec-key">target inspector</span><span class="spec-val">10-field avionics cdu</span></li>
-              <li><span class="spec-key">vertical flight profile</span><span class="spec-val">sparkline altitude trend</span></li>
-              <li><span class="spec-key">spotting photo archive</span><span class="spec-val">planespotters integration</span></li>
-              <li><span class="spec-key">active contacts panel</span><span class="spec-val">range-sorted telemetry list</span></li>
-              <li><span class="spec-key">anomaly &amp; alert engine</span><span class="spec-val">7500 / 7600 / 7700 detection</span></li>
-              <li><span class="spec-key">historical traffic analytics</span><span class="spec-val">24-hour diurnal histogram</span></li>
-              <li><span class="spec-key">hardware telemetry</span><span class="spec-val">soc temperature &amp; cpu load</span></li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- tab 4: telemetry -->
+    <!-- tab 3: telemetry -->
     <div id="tab-telemetry" class="tab-pane telemetry-container">
       <!-- arbitrator telemetry ribbon -->
       <div class="node-telemetry-ribbon" aria-label="arbitrator telemetry station hardware vitals">
         <div class="node-brand">
           <span class="node-id-tag">telemetry station</span>
           <span class="node-hw-tag">raspberry pi 5 · hardware vitals &amp; flight logs</span>
-          <div class="stream-heartbeat" title="live telemetry stream status (1 hz)">
-            <span class="heartbeat-dot" aria-hidden="true"></span>
-            <span class="heartbeat-label">heartbeat 1hz</span>
-          </div>
         </div>
       </div>
 
@@ -976,6 +810,7 @@
 
   <!-- leaflet & app script -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="app.js?v=20261103_overhaul"></script>
+  <script src="app.js?v=20261214"></script>
+  <script src="switcher.js"></script>
 </body>
 </html>

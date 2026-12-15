@@ -106,8 +106,27 @@
 .site-header-right {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   flex-shrink: 0;
+}
+
+.header-receiver-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 10px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  min-width: 118px;
+}
+
+.header-receiver-pane .metric-val {
+  min-height: 15px;
+  margin-top: 0;
+  font-size: 11.5px;
 }
 
 .header-clock {
@@ -165,41 +184,6 @@
   font-size: 11px;
   color: var(--text-muted);
   letter-spacing: 0.02em;
-}
-
-/* heartbeat indicator */
-.stream-heartbeat {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 3px var(--space-3);
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-card-white);
-  border: 1px solid var(--border-default);
-  user-select: none;
-  cursor: default;
-}
-
-.heartbeat-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: var(--radius-pill);
-  background-color: var(--status-online);
-  flex-shrink: 0;
-  transition: background-color var(--transition-fast);
-}
-
-.heartbeat-dot.stale {
-  background-color: var(--accent-danger);
-}
-
-.heartbeat-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-  text-transform: lowercase;
 }
 
 /* metrics ribbon */
@@ -379,8 +363,9 @@
 .receiver-control-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-top: 2px;
+  justify-content: flex-start;
+  gap: 6px;
+  margin-top: 1px;
 }
 
 /* alert banner */
@@ -478,15 +463,20 @@
 }
 
 /* responsive */
-@media (max-width: 900px) {
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
   .site-header {
-    padding: 0 var(--space-4);
+    padding: 0 var(--space-3);
     height: 56px;
     min-height: 56px;
+    gap: var(--space-2);
   }
 
   .site-brand {
     font-size: 15px;
+  }
+
+  .brand-subpage {
+    font-size: 14px;
   }
 
   .site-nav {
@@ -501,12 +491,36 @@
   }
 
   .nav-tab {
-    padding: 5px 12px;
+    padding: 5px 10px;
     font-size: 12px;
   }
 
-  .node-telemetry-ribbon {
-    padding: var(--space-2) var(--space-3);
+  .site-header-right {
+    gap: var(--space-2);
+  }
+
+  .header-receiver-pane {
+    min-width: 0;
+    padding: 3px 8px;
+  }
+
+  .header-receiver-pane .metric-label {
+    font-size: 8.5px;
+  }
+
+  .header-receiver-pane .metric-val,
+  .header-receiver-pane .status-badge {
+    font-size: 10.5px;
+    min-height: 14px;
+  }
+
+  .header-clock {
+    padding: 5px 9px;
+    font-size: 10.5px;
+  }
+
+  #tab-radar .node-telemetry-ribbon {
+    display: none;
   }
 
   .node-hw-tag {
@@ -515,5 +529,70 @@
 
   .hud-metrics {
     display: none !important;
+  }
+
+  .status-legend-popover {
+    width: min(300px, calc(100vw - 24px));
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 52px;
+    padding: 6px var(--space-3);
+    row-gap: 6px;
+  }
+
+  .site-header-left {
+    order: 1;
+  }
+
+  .site-header-right {
+    order: 2;
+    position: relative;
+  }
+
+  .header-receiver-pane {
+    position: static;
+  }
+
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    width: 100%;
+    height: auto;
+    padding-top: 4px;
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 6px var(--space-2);
+  }
+
+  .site-brand {
+    font-size: 14px;
+  }
+
+  .brand-sep {
+    margin: 0 4px;
+    font-size: 15px;
+  }
+
+  .brand-subpage {
+    font-size: 13px;
+  }
+
+  .nav-tab {
+    padding: 4px 10px;
+    font-size: 11.5px;
+  }
+
+  .header-clock {
+    padding: 4px 7px;
+    font-size: 10px;
   }
 }

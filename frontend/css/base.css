@@ -283,3 +283,11 @@ body {
   padding: var(--space-3) var(--space-3);
   border-bottom: 1px solid var(--border-subtle);
 }
+
+/* Hide scrollbars while preserving touch/wheel scrolling */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}

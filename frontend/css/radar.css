@@ -20,9 +20,105 @@
 }
 
 .map-viewport {
+  position: relative;
   flex: 1;
   height: 100%;
   background-color: var(--bg-canvas);
+  overflow: hidden;
+}
+
+/* receiver disconnected state — grayed-out radar with diagonal slash and error pane */
+
+.map-viewport.radar-disconnected .leaflet-pane,
+.map-viewport.radar-disconnected .leaflet-control-container,
+.map-viewport.radar-disconnected .radar-overlay-bar {
+  filter: grayscale(100%) brightness(0.42) contrast(0.9);
+  pointer-events: none;
+  user-select: none;
+}
+
+.radar-disconnect-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: rgba(11, 17, 26, 0.54);
+  backdrop-filter: grayscale(100%) blur(1.5px);
+  -webkit-backdrop-filter: grayscale(100%) blur(1.5px);
+  pointer-events: auto;
+  cursor: not-allowed;
+}
+
+.radar-disconnect-overlay[hidden] {
+  display: none !important;
+}
+
+.radar-disconnect-slash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.radar-disconnect-slash .slash-casing {
+  stroke: rgba(7, 11, 18, 0.85);
+  stroke-width: 7px;
+  stroke-linecap: butt;
+}
+
+.radar-disconnect-slash .slash-stroke {
+  stroke: rgba(239, 68, 68, 0.72);
+  stroke-width: 3px;
+  stroke-linecap: butt;
+}
+
+.radar-disconnect-pane {
+  position: relative;
+  z-index: 2;
+  background-color: rgba(17, 26, 40, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(239, 68, 68, 0.14);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  cursor: default;
+}
+
+.disconnect-pane-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--status-disc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.disconnect-pane-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.disconnect-pane-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  color: var(--status-disc);
 }
 
 /* map tiles — clean natural osm rendering */
@@ -305,7 +401,7 @@
   bottom: var(--space-2);
   right: var(--space-2);
   font-size: 10px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(11, 17, 26, 0.85);
   padding: 2px 6px;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
@@ -805,22 +901,31 @@
   display: none;
   align-items: center;
   justify-content: space-between;
-  height: 52px;
-  min-height: 52px;
+  height: 48px;
+  min-height: 48px;
   cursor: pointer;
   user-select: none;
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-1);
   border-bottom: 1px solid var(--border-subtle);
   position: relative;
   background: transparent;
   flex-shrink: 0;
 }
 
+.sidebar.sheet-collapsed .sheet-handle-bar {
+  border-bottom: none;
+}
+
 .sheet-handle-info {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 1px;
   padding-left: var(--space-1);
+}
+
+.sheet-handle-meta[hidden] {
+  display: none;
 }
 
 .sheet-handle-title {
@@ -1034,5 +1139,13 @@
     overflow: hidden;
     display: block;
     flex: 1;
+  }
+
+  .radar-disconnect-overlay {
+    padding: var(--space-4) var(--space-4) calc(48px + env(safe-area-inset-bottom, 0px) + var(--space-6)) var(--space-4);
+  }
+
+  .radar-disconnect-pane {
+    padding: var(--space-4);
   }
 }

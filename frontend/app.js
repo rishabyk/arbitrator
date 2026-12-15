@@ -9,6 +9,8 @@ let showTrails      = true; // flag controlling breadcrumb trail visibility
 
 let lastSuccessfulTelemetry = null; // timestamp of last successful telemetry ping
 let telemetryFailures = 0; // consecutive failed telemetry pings
+let lastSuccessfulAircraft = null; // timestamp of last successful aircraft poll
+let aircraftFailures = 0; // consecutive failed aircraft polls
 let activeEmergencies = []; // list of aircraft squawking emergency codes
 
 // flight profile altitude history and chart
@@ -185,19 +187,6 @@ function setField(id, text, anomalyClass) {
 
   // in-place tabular update
   view.textContent = targetStr;
-}
-
-// telemetry heartbeat state (green when online, red when offline)
-function setHeartbeatState(isOnline) {
-  const dot = document.getElementById('stream-heartbeat-dot');
-  if (!dot) return;
-  if (isOnline) {
-    // live telemetry active
-    dot.classList.remove('stale');
-  } else {
-    // connection lost
-    dot.classList.add('stale');
-  }
 }
 
 // render global system alerts (emergencies & hardware disconnect)
@@ -391,14 +380,12 @@ async function fetchTelemetry() {
     const res = await fetch('/api/telemetry');
     if (!res.ok) {
       telemetryFailures++;
-      setHeartbeatState(false);
       updateAlertBanner();
       return;
     }
     const d = await res.json();
     lastSuccessfulTelemetry = Date.now();
     telemetryFailures = 0;
-    setHeartbeatState(true);
     updateAlertBanner();
 
     // update header ribbon fields
@@ -454,7 +441,6 @@ async function fetchTelemetry() {
   } catch (err) {
     console.warn('Telemetry poll error:', err);
     telemetryFailures++;
-    setHeartbeatState(false);
     updateAlertBanner();
   }
 }
@@ -502,8 +488,13 @@ function updateThermalSparkline(temp) {
 async function fetchAircraft() {
   try {
     const res = await fetch('/api/aircraft');
-    if (!res.ok) return;
+    if (!res.ok) {
+      handleAircraftPollFailure();
+      return;
+    }
     const data = await res.json();
+    lastSuccessfulAircraft = Date.now();
+    aircraftFailures = 0;
 
     const status      = (data.status || 'UNKNOWN').toUpperCase();
     const rawContacts = data.aircraft || [];
@@ -516,6 +507,10 @@ async function fetchAircraft() {
 
     // update receiver status badge indicator
     updateReceiverBadge(status);
+
+    // gray out radar with slash and error pane when receiver is deemed disconnected
+    const isReceiverDisconnected = (status === 'DISCONNECTED' || status === 'UNKNOWN');
+    updateRadarDisconnectOverlay(isReceiverDisconnected);
 
     // update map contacts and markers
     contacts.forEach((ac) => {
@@ -639,6 +634,40 @@ async function fetchAircraft() {
     updateAlertBanner();
   } catch (err) {
     console.warn('Aircraft poll error:', err);
+    handleAircraftPollFailure();
+  }
+}
+
+// handle consecutive aircraft poll failures when receiver backend is unreachable
+function handleAircraftPollFailure() {
+  aircraftFailures++;
+  const isPollDisconnected =
+    (lastSuccessfulAircraft !== null && (aircraftFailures >= 3 || Date.now() - lastSuccessfulAircraft > 4000)) ||
+    (lastSuccessfulAircraft === null && aircraftFailures >= 4);
+
+  if (isPollDisconnected) {
+    updateReceiverBadge('DISCONNECTED');
+    updateRadarDisconnectOverlay(true);
+  }
+}
+
+// toggle disconnected overlay, grayed-out state, and error pane on radar viewport
+function updateRadarDisconnectOverlay(isDisconnected) {
+  const mapViewport = document.getElementById('map');
+  const overlay = document.getElementById('radar-disconnect-overlay');
+
+  if (mapViewport) {
+    mapViewport.classList.toggle('radar-disconnected', Boolean(isDisconnected));
+  }
+
+  if (overlay) {
+    if (isDisconnected) {
+      overlay.hidden = false;
+      overlay.setAttribute('aria-hidden', 'false');
+    } else {
+      overlay.hidden = true;
+      overlay.setAttribute('aria-hidden', 'true');
+    }
   }
 }
 
@@ -928,7 +957,10 @@ function selectTarget(hex) {
     ? `${Math.round(target.speed)} KT` : 'SPD UNK';
 
   if (summaryCallsign) summaryCallsign.textContent = callsignStr;
-  if (summaryMeta) summaryMeta.textContent = `${altStr} • ${spdStr}`;
+  if (summaryMeta) {
+    summaryMeta.textContent = `${altStr} • ${spdStr}`;
+    summaryMeta.hidden = false;
+  }
 
   if (sidebar && isMobileDevice()) {
     expandSheet();
@@ -1025,6 +1057,17 @@ function updateSidebar(ac) {
 
   // update flight profile graph
   updateFlightProfile(ac.hex, ac);
+
+  // keep mobile sheet summary synchronized with live telemetry
+  const summaryCallsign = document.getElementById('sheet-summary-callsign');
+  const summaryMeta = document.getElementById('sheet-summary-meta');
+  if (summaryCallsign) summaryCallsign.textContent = callsign;
+  if (summaryMeta) {
+    const mobAlt = altVal !== null ? `${altVal.toLocaleString()} FT` : 'ALT UNK';
+    const mobSpd = speedVal !== null ? `${Math.round(speedVal)} KT` : 'SPD UNK';
+    summaryMeta.textContent = `${mobAlt} • ${mobSpd}`;
+    summaryMeta.hidden = false;
+  }
 }
 
 // reset sidebar to empty state
@@ -1054,8 +1097,11 @@ function clearSidebar() {
 
   const summaryCallsign = document.getElementById('sheet-summary-callsign');
   const summaryMeta = document.getElementById('sheet-summary-meta');
-  if (summaryCallsign) summaryCallsign.textContent = 'aircraft';
-  if (summaryMeta) summaryMeta.textContent = 'select aircraft';
+  if (summaryCallsign) summaryCallsign.textContent = 'selected aircraft';
+  if (summaryMeta) {
+    summaryMeta.textContent = '';
+    summaryMeta.hidden = true;
+  }
 
   clearFlightProfile();
 
@@ -1720,11 +1766,16 @@ function initRadarControls() {
   const followBtn = document.getElementById('follow-target-btn');
   const centerBtn = document.getElementById('recenter-map-btn');
   const overlayBar = document.querySelector('.radar-overlay-bar');
+  const disconnectOverlay = document.getElementById('radar-disconnect-overlay');
 
   // suppress map click propagation
   if (overlayBar && typeof L !== 'undefined' && L.DomEvent) {
     L.DomEvent.disableClickPropagation(overlayBar);
     L.DomEvent.disableScrollPropagation(overlayBar);
+  }
+  if (disconnectOverlay && typeof L !== 'undefined' && L.DomEvent) {
+    L.DomEvent.disableClickPropagation(disconnectOverlay);
+    L.DomEvent.disableScrollPropagation(disconnectOverlay);
   }
 
   // toggle flight trails
@@ -1762,8 +1813,11 @@ function initRadarControls() {
     const radarTab = document.getElementById('tab-radar');
     if (!radarTab || !radarTab.classList.contains('active') || !map) return;
 
-    const panStep = 90;
     const key = e.key.toLowerCase();
+    const isRadarDisconnected = document.getElementById('map')?.classList.contains('radar-disconnected');
+    if (isRadarDisconnected && key !== 'escape') return;
+
+    const panStep = 90;
 
     switch (key) {
       case 'w':
@@ -1868,10 +1922,10 @@ function initTabNavigation() {
     });
   });
 
-  // brand home click returns to overview
+  // brand home click returns to radar
   siteBrandHome?.addEventListener('click', (e) => {
     e.preventDefault();
-    window.switchAppTab('tab-overview');
+    window.switchAppTab('tab-radar');
   });
 
   // support data-jump attributes for smooth portal navigation
@@ -1892,16 +1946,6 @@ function initTabNavigation() {
 
 // collapsible panels
 function initCollapsibles() {
-  // ensure heartbeat indicator is non-collapsible and clean
-  const hb = document.querySelector('.stream-heartbeat');
-  if (hb) {
-    hb.classList.remove('collapsed');
-    hb.removeAttribute('tabindex');
-    hb.removeAttribute('role');
-    hb.removeAttribute('aria-expanded');
-    localStorage.removeItem('heartbeat_collapsed');
-  }
-
   // sidebar contacts toggle
   const scToggle = document.getElementById('sidebar-contacts-toggle');
   const scPanel = document.getElementById('sidebar-contacts-panel');
@@ -1951,14 +1995,6 @@ function initHeaderClock() {
   setInterval(update, 1000);
 }
 
-// overview actions
-function initOverviewActions() {
-  const projectRadarBtn = document.getElementById('btn-project-radar');
-  projectRadarBtn?.addEventListener('click', () => {
-    if (window.switchAppTab) window.switchAppTab('tab-radar');
-  });
-}
-
 // application bootstrap
 document.addEventListener('DOMContentLoaded', () => {
   // initialize components
@@ -1970,7 +2006,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileBottomSheet();
   initFlightProfileChart();
   initHeaderClock();
-  initOverviewActions();
 
   // initial polling passes
   fetchTelemetry();
